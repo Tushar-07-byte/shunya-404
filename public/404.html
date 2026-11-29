@@ -21,7 +21,7 @@
 <a class="skip" href="#main" data-i18n="skipToContent">Skip to content</a>
 
 <header class="masthead">
-  <div class="wrap masthead-inner">
+  <div class="wrap masthead-inner masthead-inner--arrival">
     <!-- Weathered Bilingual Railway Nameboard -->
     <a class="station-nameboard" href="/" aria-label="SHUNYA Railway Station — Return to Main Station" data-i18n-aria-label="stationHomeLabel">
       <span class="nameboard-bolt tl" aria-hidden="true"></span>
@@ -48,16 +48,16 @@
           <circle cx="12" cy="12" r="10"/>
           <polyline points="12 6 12 12 16 14"/>
         </svg>
-        <span data-i18n="stoppedClock">TIME: 04:04 AM [STOPPED]</span>
+        <span data-i18n="stoppedClock">04:04 AM · STOPPED</span>
       </div>
       <span class="status">
         <span class="dot" aria-hidden="true"></span>
         <span data-i18n="stationOffRecords">Station off the records</span>
       </span>
-      <div data-shunya-language role="group" aria-label="Language" hidden>
-        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-        <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिंदी</button>
-      </div>
+    </div>
+    <div data-shunya-language role="group" aria-label="Language" hidden>
+      <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिंदी</button>
     </div>
   </div>
 </header>
@@ -80,7 +80,7 @@
     </h1>
 
     <p class="intro" data-i18n="errorIntro">
-      The address you requested could not be found. You have arrived at SHUNYA, an Indian railway junction that disappeared from official records at 04:04 AM.
+      SHUNYA vanished from the railway records at 04:04 AM. Its signal cabin is still receiving.
     </p>
 
     <div class="address">
@@ -94,32 +94,6 @@
     </a>
 
     <div data-shunya-recovery></div>
-
-    <p class="note" data-i18n="homeReassurance">
-      You are not trapped here. Station Master Devendra Rao’s signal cabin still transmits, guiding lost travelers back home.
-    </p>
-
-    <!-- Lost Passenger Ticket mount point -->
-    <div data-shunya-ticket></div>
-
-    <details class="platform-zero" id="platform-zero" hidden>
-      <summary aria-controls="platform-zero-entry">
-        <span class="platform-zero__number">0</span>
-        <span>
-          <span class="eyebrow platform-zero__label" data-i18n="registerCarbonCopy">Station register / carbon copy</span>
-          <span data-i18n="unlistedFolio">Unlisted folio</span>
-        </span>
-      </summary>
-      <section class="fragment platform-zero__entry" id="platform-zero-entry" aria-labelledby="platform-zero-title">
-        <div class="platform-zero__meta">
-          <span class="eyebrow red platform-zero__stamp" data-i18n="omittedFromTimetable">Omitted from timetable</span>
-          <span class="platform-zero__reference" id="platform-zero-reference" lang="en"></span>
-        </div>
-        <h2 id="platform-zero-title"></h2>
-        <p id="platform-zero-message"></p>
-        <p class="platform-zero__note" id="platform-zero-clue"></p>
-      </section>
-    </details>
 
     <noscript>
       <p class="note">The signal cabin instruments require JavaScript. The station recovery link above works without it.</p>
@@ -175,7 +149,7 @@
           <span id="signal-state">Searching</span>
         </div>
 
-        <svg viewBox="0 0 360 100" class="wave" aria-hidden="true">
+        <svg viewBox="0 0 360 100" preserveAspectRatio="none" class="wave" aria-hidden="true">
           <defs>
             <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
               <path d="M20 0H0V20" fill="none" stroke="#1d2e22" stroke-width="0.8"/>
@@ -264,6 +238,29 @@
       <span>CABIN SH-404</span>
     </div>
   </section>
+
+  <div class="station-register">
+    <div data-shunya-ticket></div>
+
+    <details class="platform-zero" id="platform-zero" hidden>
+      <summary aria-controls="platform-zero-entry">
+        <span class="platform-zero__number">0</span>
+        <span>
+          <span class="eyebrow platform-zero__label" data-i18n="registerCarbonCopy">Station register / carbon copy</span>
+          <span data-i18n="unlistedFolio">Unlisted folio</span>
+        </span>
+      </summary>
+      <section class="fragment platform-zero__entry" id="platform-zero-entry" aria-labelledby="platform-zero-title">
+        <div class="platform-zero__meta">
+          <span class="eyebrow red platform-zero__stamp" data-i18n="omittedFromTimetable">Omitted from timetable</span>
+          <span class="platform-zero__reference" id="platform-zero-reference" lang="en"></span>
+        </div>
+        <h2 id="platform-zero-title"></h2>
+        <p id="platform-zero-message"></p>
+        <p class="platform-zero__note" id="platform-zero-clue"></p>
+      </section>
+    </details>
+  </div>
 </main>
 
 <footer class="wrap footer">

@@ -5,24 +5,28 @@
 
 [data-shunya-recovery] .shunya-recovery__board {
   box-sizing: border-box;
-  margin-block: 1rem;
-  padding: clamp(0.875rem, 4%, 1.25rem);
-  border: 1px solid #79866f;
-  border-block-start: 3px solid #ca7964;
-  background: #1c342a;
+  margin-block-start: 0.875rem;
+  padding: 0.625rem 0.75rem 0.25rem;
+  border: 1px solid #465747;
+  border-inline-start: 3px solid #9b865d;
+  background: #18251d;
   color: #f5e9ce;
   font: 0.875rem/1.5 "Courier New", "Liberation Mono", "Nirmala UI", Mangal, monospace;
   overflow-wrap: anywhere;
 }
 
 [data-shunya-recovery] h2 {
-  margin: 0 0 0.875rem;
-  padding: 0.55rem 0.65rem;
-  background: #eae0c8;
-  color: #24352a;
-  font: 700 1rem/1.4 "Courier New", "Liberation Mono", "Nirmala UI", Mangal, monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.625rem;
+  margin: 0 0 0.375rem;
+  color: #e2cb98;
+  font: 700 0.9375rem/1.4 "Courier New", "Liberation Mono", "Nirmala UI", Mangal, monospace;
+}
+
+[data-shunya-recovery] h2 .shunya-recovery__translation {
+  margin: 0;
 }
 
 [data-shunya-recovery] .shunya-recovery__translation {
@@ -33,26 +37,24 @@
 }
 
 [data-shunya-recovery] p {
-  margin: 0 0 0.75rem;
+  margin: 0;
+  color: #c5bfa8;
 }
 
 [data-shunya-recovery] ul {
   display: grid;
   gap: 0.45rem;
-  margin: 0 0 0.75rem;
-  padding-inline-start: 1.2rem;
-}
-
-[data-shunya-recovery] li::marker {
-  color: #f0a18c;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 [data-shunya-recovery] a {
   box-sizing: border-box;
   display: block;
   min-height: 44px;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid #849780;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #5b6c56;
   color: #fff1d4;
   font-weight: 700;
   text-decoration: underline;
@@ -60,14 +62,27 @@
 }
 
 [data-shunya-recovery] a.shunya-recovery__home {
-  background: #eae0c8;
-  border-color: #eae0c8;
-  color: #24352a;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5rem;
+  padding: 0.35rem 0.25rem;
+  border-color: transparent;
+  color: #d6c49b;
+  font-size: 0.8125rem;
+}
+
+[data-shunya-recovery] .shunya-recovery__home .shunya-recovery__translation {
+  margin: 0;
 }
 
 [data-shunya-recovery] a:hover {
   border-color: currentColor;
   text-decoration-thickness: 0.14em;
+}
+
+[data-shunya-recovery] a:active {
+  background: #24362a;
 }
 
 [data-shunya-recovery] a:focus-visible {

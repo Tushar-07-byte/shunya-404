@@ -88,20 +88,20 @@ function renderEnquiry(mount, pathname) {
 
   const heading = bilingual(document.createElement('h2'), 'Destination Enquiry', 'पूछताछ');
   heading.id = 'shunya-recovery-title';
-  const explanation = bilingual(document.createElement('p'),
-    'This destination is missing from the station register.', 'यह मंज़िल स्टेशन के रजिस्टर में नहीं मिली।');
-  board.append(heading, explanation);
+  board.append(heading);
 
   if (alternatives.length) {
-    const cue = bilingual(document.createElement('p'),
-      'A nearby route may still be open.', 'आस-पास का कोई रास्ता अब भी खुला हो सकता है।');
     const list = document.createElement('ul');
+    list.setAttribute('role', 'list');
     for (const destination of alternatives) {
       const item = document.createElement('li');
       item.append(recoveryLink(destination));
       list.append(item);
     }
-    board.append(cue, list);
+    board.append(list);
+  } else {
+    board.append(bilingual(document.createElement('p'),
+      'No matching destination', 'मिलती-जुलती मंज़िल नहीं मिली'));
   }
 
   const returnLink = recoveryLink(home, 'Return to Main Station', 'मुख्य स्टेशन लौटें');
