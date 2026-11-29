@@ -1,0 +1,76 @@
+[data-shunya-recovery] {
+  min-width: 0;
+  max-width: 35rem;
+}
+
+[data-shunya-recovery] .shunya-recovery__board {
+  box-sizing: border-box;
+  margin-block: 1rem;
+  padding: clamp(0.875rem, 4%, 1.25rem);
+  border: 1px solid #79866f;
+  border-block-start: 3px solid #ca7964;
+  background: #1c342a;
+  color: #f5e9ce;
+  font: 0.875rem/1.5 "Courier New", "Liberation Mono", "Nirmala UI", Mangal, monospace;
+  overflow-wrap: anywhere;
+}
+
+[data-shunya-recovery] h2 {
+  margin: 0 0 0.875rem;
+  padding: 0.55rem 0.65rem;
+  background: #eae0c8;
+  color: #24352a;
+  font: 700 1rem/1.4 "Courier New", "Liberation Mono", "Nirmala UI", Mangal, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-shunya-recovery] .shunya-recovery__translation {
+  display: block;
+  margin-block-start: 0.125rem;
+  font-family: "Nirmala UI", Mangal, system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+[data-shunya-recovery] p {
+  margin: 0 0 0.75rem;
+}
+
+[data-shunya-recovery] ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  padding-inline-start: 1.2rem;
+}
+
+[data-shunya-recovery] li::marker {
+  color: #f0a18c;
+}
+
+[data-shunya-recovery] a {
+  box-sizing: border-box;
+  display: block;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #849780;
+  color: #fff1d4;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-shunya-recovery] a.shunya-recovery__home {
+  background: #eae0c8;
+  border-color: #eae0c8;
+  color: #24352a;
+}
+
+[data-shunya-recovery] a:hover {
+  border-color: currentColor;
+  text-decoration-thickness: 0.14em;
+}
+
+[data-shunya-recovery] a:focus-visible {
+  outline: 2px solid #ffdda0;
+  outline-offset: 3px;
+}
