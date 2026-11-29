@@ -1,0 +1,1 @@
+{"name":"dead-air","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"node scripts/server.mjs","test":"node --test tests/signals.test.mjs","test:routes":"node scripts/check-routes.mjs"},"engines":{"node":">=20"}}

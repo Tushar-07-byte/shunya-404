@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+const base=process.argv[2]??'http://127.0.0.1:4173';
+for(const [route,expected,marker] of [['/',200,'Every lost page'],['/about',200,'About the Bureau'],['/archive',200,'Transmission archive'],['/assets/style.css',200,'--bg'],['/assets/receiver.js',200,'makeSignal'],['/404.html',404,'This address'],['/random-station-804',404,'This address'],['/missing/deep/nested/path',404,'This address'],['/abotu',404,'This address']]){const response=await fetch(new URL(route,base),{redirect:'manual'});const text=await response.text();assert.equal(response.status,expected,route);assert.ok(text.includes(marker),route);console.log(`PASS ${response.status} ${route}`);}

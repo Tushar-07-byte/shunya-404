@@ -1,0 +1,12 @@
+# AI assistance — working record
+
+ChatGPT (GPT-6.2) assisted with concept development, design direction, Phase 1 HTML/CSS/JavaScript source generation, fictional transmission copy, SVG design, Vercel routing configuration, local preview server, automated unit/HTTP tests and project documentation. ChatGPT executed local Node tests; browser automation was blocked. No other AI tools are recorded at this stage.
+
+The team chose the theme, concept, stack, host and team size. Human editing, deployment, verification and additional implementation are pending and should be logged here as completed. Do not claim human-authored code or completed tests that did not occur.
+
+| Date | Contributor / tool | Work completed |
+| --- | --- | --- |
+| 2026-11-29 | Team | Selected DEAD AIR, Haunted theme, vanilla web stack, Vercel, 3-person team |
+| 2026-11-29 | ChatGPT | Generated and locally checked Phase 1 starter, as described above |
+
+Update this file with all actual contributions and AI assistance before final submission.
