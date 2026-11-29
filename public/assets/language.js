@@ -21,6 +21,51 @@ const messages = {
   keepTicket: { en: 'Keep this ticket', hi: 'यह टिकट सँभालकर रखें' },
   platformZero: { en: 'Platform Zero', hi: 'प्लेटफ़ॉर्म शून्य' },
   languageSelector: { en: 'Language', hi: 'भाषा' },
+  errorPageTitle: { en: '404 — SHUNYA / The Station That Never Existed', hi: '404 — शून्य / पेज नहीं मिला' },
+  skipToContent: { en: 'Skip to content', hi: 'मुख्य सामग्री पर जाएँ' },
+  stationHomeLabel: { en: 'SHUNYA Railway Station — Return to Main Station', hi: 'शून्य रेलवे स्टेशन — मुख्य स्टेशन लौटें' },
+  stationCode: { en: 'Station code: SH-404', hi: 'स्टेशन कोड: SH-404' },
+  stoppedClock: { en: 'Time: 04:04 AM [stopped]', hi: 'सुबह 04:04 [घड़ी रुकी है]' },
+  incidentName: { en: 'The Platform Zero Incident', hi: 'प्लेटफ़ॉर्म शून्य की घटना' },
+  signalLost: { en: 'Signal lost', hi: 'सिग्नल टूट गया' },
+  destinationHeadingLead: { en: 'Your destination', hi: 'आपकी मंज़िल' },
+  destinationHeadingEnd: { en: 'no longer exists.', hi: 'अब मौजूद नहीं है।' },
+  errorIntro: {
+    en: 'The address you requested could not be found. You have arrived at SHUNYA, an Indian railway junction that disappeared from official records at 04:04 AM.',
+    hi: 'आपका दिया हुआ पता नहीं मिला। आप शून्य पहुँच गए हैं। भारत का यह रेलवे जंक्शन सुबह 04:04 बजे सरकारी रिकॉर्ड से गायब हो गया था।',
+  },
+  homeReassurance: {
+    en: 'You are not trapped here. Station Master Devendra Rao’s signal cabin still transmits, guiding lost travelers back home.',
+    hi: 'आप यहाँ फँसे नहीं हैं। स्टेशन मास्टर देवेंद्र राव के केबिन से अब भी सिग्नल आते हैं, जो भटके यात्रियों को घर का रास्ता दिखाते हैं।',
+  },
+  stationDirectory: { en: 'Station Directory', hi: 'स्टेशन निर्देशिका' },
+  mainStation: { en: 'Main Station', hi: 'मुख्य स्टेशन' },
+  stationArchive: { en: 'Station Archive', hi: 'स्टेशन का अभिलेख' },
+  stationMaster: { en: 'Station Master', hi: 'स्टेशन मास्टर' },
+  tunerDial: { en: 'Cabin tuner dial', hi: 'सिग्नल की आवृत्ति' },
+  frequencyDecrease: { en: 'Decrease frequency by 0.1 megahertz', hi: 'आवृत्ति 0.1 मेगाहर्ट्ज़ घटाएँ' },
+  frequencyIncrease: { en: 'Increase frequency by 0.1 megahertz', hi: 'आवृत्ति 0.1 मेगाहर्ट्ज़ बढ़ाएँ' },
+  frequencyValue: { en: '{frequency} megahertz', hi: '{frequency} मेगाहर्ट्ज़' },
+  inspectRegister: { en: 'Inspect telegraph register', hi: 'तार का रजिस्टर देखें' },
+  tuneHint: {
+    en: 'The worn label reads {frequency} MHz. Tune to that frequency.',
+    hi: 'घिसे हुए लेबल पर {frequency} मेगाहर्ट्ज़ लिखा है। ट्यूनर को वहीं सेट करें।',
+  },
+  signalSearching: { en: 'Searching', hi: 'सिग्नल की तलाश' },
+  signalLocked: { en: 'Signal locked', hi: 'सिग्नल मिल गया' },
+  receiverStart: { en: 'Move the tuner to locate the lost broadcast.', hi: 'खोया हुआ संदेश ढूँढ़ने के लिए ट्यूनर घुमाएँ।' },
+  receiverFading: { en: 'Interference fading. Keep tuning.', hi: 'खड़खड़ाहट कम हो रही है। ट्यूनर घुमाते रहें।' },
+  receiverNearby: { en: 'Signal nearby. Try fine tuning.', hi: 'सिग्नल पास है। ट्यूनर थोड़ा और घुमाएँ।' },
+  receiverLocked: { en: 'Signal locked. Read the recovered fragment below.', hi: 'सिग्नल मिल गया। नीचे संदेश पढ़ें।' },
+  receiverRecovered: { en: 'Fragment recovered below. Keep tuning or reset.', hi: 'मिला हुआ संदेश नीचे है। ट्यूनर घुमाते रहें या फिर से शुरू करें।' },
+  recoveryAnnouncement: { en: 'Transmission recovered. {title}.', hi: 'संदेश मिल गया। {title}।' },
+  receiverReset: { en: 'Receiver reset.', hi: 'रिसीवर फिर से शुरू हो गया।' },
+  showTicket: { en: 'Reveal lost passenger ticket', hi: 'लापता यात्री का टिकट देखें' },
+  hideTicket: { en: 'Hide lost passenger ticket', hi: 'लापता यात्री का टिकट छिपाएँ' },
+  downloadTicket: { en: 'Download ticket as PNG', hi: 'टिकट PNG में डाउनलोड करें' },
+  registerCarbonCopy: { en: 'Station register / carbon copy', hi: 'स्टेशन रजिस्टर / कार्बन प्रति' },
+  unlistedFolio: { en: 'Unlisted folio', hi: 'बही का बेनाम पन्ना' },
+  omittedFromTimetable: { en: 'Omitted from timetable', hi: 'समय-सारिणी में दर्ज नहीं' },
 };
 
 const isLanguage = (value) => value === 'en' || value === 'hi';
@@ -29,10 +74,13 @@ function lookup(key) {
   return typeof key === 'string' && Object.hasOwn(messages, key) ? messages[key] : undefined;
 }
 
-export function translate(key, locale = DEFAULT_LANGUAGE) {
-  const text = lookup(key);
-  return (isLanguage(locale) ? text?.[locale] : undefined) ?? text?.en
-    ?? (typeof key === 'string' ? key : '');
+export function translate(key, locale = DEFAULT_LANGUAGE, values) {
+  const message = lookup(key);
+  if (!message) return typeof key === 'string' ? key : '';
+  const text = (isLanguage(locale) ? message[locale] : undefined) ?? message.en;
+  return values ? text.replace(/\{([a-z]+)\}/g, (placeholder, name) => (
+    Object.hasOwn(values, name) ? String(values[name]) : placeholder
+  )) : text;
 }
 
 export function createLanguageController({ storage } = {}) {
@@ -49,7 +97,7 @@ export function createLanguageController({ storage } = {}) {
   let notifying = false;
   return {
     getLanguage: () => locale,
-    t: (key) => translate(key, locale),
+    t: (key, values) => translate(key, locale, values),
     setLanguage(next) {
       if (!isLanguage(next) || next === locale || notifying) return false;
       locale = next;
@@ -79,15 +127,18 @@ export function createLanguageController({ storage } = {}) {
       return () => listeners.delete(listener);
     },
     apply(root) {
-      const selector = '[data-i18n]';
+      const selector = '[data-i18n], [data-i18n-aria-label]';
       const elements = [...root.querySelectorAll(selector)];
       if (root.matches?.(selector)) elements.unshift(root);
       for (const element of elements) {
         const text = lookup(element.getAttribute('data-i18n'));
-        if (!text || element.childElementCount) continue;
-        const writtenLanguage = text[locale] === undefined ? DEFAULT_LANGUAGE : locale;
-        element.textContent = text[writtenLanguage];
-        element.lang = writtenLanguage;
+        if (text && !element.childElementCount) {
+          const writtenLanguage = text[locale] === undefined ? DEFAULT_LANGUAGE : locale;
+          element.textContent = text[writtenLanguage];
+          element.lang = writtenLanguage;
+        }
+        const label = lookup(element.getAttribute('data-i18n-aria-label'));
+        if (label) element.setAttribute('aria-label', label[locale] ?? label.en);
       }
     },
   };

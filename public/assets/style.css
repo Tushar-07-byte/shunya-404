@@ -928,7 +928,8 @@ input[type=range] {
   font-weight: 800;
 }
 
-.fragment h3 {
+.fragment h3,
+.platform-zero__entry h2 {
   margin: 10px 0 8px;
   font-family: var(--font-serif);
   font-size: 21px;
@@ -955,6 +956,107 @@ input[type=range] {
   font-size: 11px;
   color: #55503e;
   font-weight: 700;
+}
+
+/* Carbon copy tucked into the station register. */
+.platform-zero {
+  margin-block: 16px;
+}
+
+.platform-zero > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--rail-border);
+  border-inline-start: 3px solid var(--brass);
+  background: #182018;
+  color: var(--bone-white);
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.platform-zero > summary::-webkit-details-marker {
+  display: none;
+}
+
+.platform-zero > summary:hover {
+  border-color: var(--brass);
+}
+
+.platform-zero > summary:active {
+  background: #273427;
+}
+
+.platform-zero > summary:focus-visible {
+  outline: 3px solid var(--brass-bright);
+  outline-offset: 3px;
+}
+
+.platform-zero > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid var(--brass-bright);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.platform-zero[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.platform-zero__number {
+  min-width: 30px;
+  padding: 4px;
+  border: 1px solid var(--brass);
+  background: #101710;
+  color: var(--brass-bright);
+  font: 700 17px/1.25 var(--font-mono);
+  text-align: center;
+}
+
+.platform-zero__label {
+  display: block;
+  color: var(--brass-bright);
+}
+
+.platform-zero__entry {
+  margin-block-start: 8px;
+  border-inline-start: 3px solid #8c2a20;
+}
+
+.platform-zero__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.platform-zero__stamp {
+  padding: 2px 5px;
+  border: 1px solid currentColor;
+}
+
+.platform-zero__reference {
+  font: 11px/1.5 var(--font-mono);
+}
+
+.platform-zero .platform-zero__note {
+  margin-block-end: 0;
+  padding-block-start: 8px;
+  border-block-start: 1px dashed #7a7056;
+  color: #623528;
+}
+
+.platform-zero [lang="hi"] {
+  font-family: "Nirmala UI", Mangal, system-ui, sans-serif;
+  letter-spacing: normal;
 }
 
 .receiver-bottom {

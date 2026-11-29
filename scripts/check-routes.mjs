@@ -6,8 +6,8 @@ const receiverIds = [
   'frequency', 'hint', 'incident-id', 'lost-path', 'meter-fill', 'minus', 'needle', 'plus',
   'reset', 'signal-state', 'strength-text', 'tuner', 'wave-line',
 ];
-const stylesheets = ['/assets/style.css', '/assets/ticket.css', '/assets/recovery.css'];
-const modules = ['/assets/receiver.js', '/assets/ticket.js', '/assets/recovery.js'];
+const stylesheets = ['/assets/style.css', '/assets/ticket.css', '/assets/recovery.css', '/assets/language.css'];
+const modules = ['/assets/receiver.js', '/assets/ticket.js', '/assets/recovery.js', '/assets/language.js', '/assets/platform-zero.js'];
 
 function readTags(html) {
   const source = html.replace(/<!--[\s\S]*?-->/g, '');
@@ -30,6 +30,25 @@ function checkPage(html, page, path) {
     && attrs.class?.split(/\s+/).includes('primary')), `${path} primary Home link`);
   for (const mount of ['data-shunya-ticket', 'data-shunya-recovery']) {
     assert.equal(tags.filter(({ attrs }) => Object.hasOwn(attrs, mount)).length, 1, `${path} ${mount}`);
+  }
+  const folio = byId('platform-zero');
+  assert.equal(folio.length, 1, `${path} Platform Zero disclosure`);
+  assert.equal(folio[0].name, 'details', `${path} native Platform Zero disclosure`);
+  assert.ok(Object.hasOwn(folio[0].attrs, 'hidden') && !Object.hasOwn(folio[0].attrs, 'open'),
+    `${path} Platform Zero stays closed until activated`);
+  assert.equal(tags.filter(({ name, attrs }) => name === 'summary'
+    && attrs['aria-controls'] === 'platform-zero-entry').length, 1, `${path} Platform Zero clue`);
+  for (const id of ['platform-zero-entry', 'platform-zero-title', 'platform-zero-message',
+    'platform-zero-clue', 'platform-zero-reference']) assert.equal(byId(id).length, 1, `${path} #${id}`);
+  const switches = tags.filter(({ attrs }) => Object.hasOwn(attrs, 'data-shunya-language'));
+  assert.equal(switches.length, 1, `${path} language switch`);
+  assert.equal(switches[0].attrs.role, 'group', `${path} language switch group`);
+  assert.ok(Object.hasOwn(switches[0].attrs, 'hidden'), `${path} hidden switch without JavaScript`);
+  for (const language of ['en', 'hi']) {
+    const buttons = tags.filter(({ name, attrs }) => name === 'button' && attrs.type === 'button'
+      && attrs['data-language'] === language && attrs.lang === language);
+    assert.equal(buttons.length, 1, `${path} ${language} language button`);
+    assert.equal(buttons[0].attrs['aria-pressed'], String(language === 'en'), `${path} ${language} authored selection`);
   }
   for (const id of ['suggestion', 'suggestion-link']) {
     assert.equal(byId(id).length, 0, `${path} legacy #${id}`);

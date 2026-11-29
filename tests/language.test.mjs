@@ -46,6 +46,13 @@ test('lookup fallback is deterministic and ignores inherited keys and non-string
   assert.equal(translate({ toString() { throw new Error('unexpected coercion'); } }), '');
 });
 
+test('dynamic translation values are inserted literally', () => {
+  assert.equal(translate('frequencyValue', 'hi', { frequency: '40.5' }), '40.5 मेगाहर्ट्ज़');
+  assert.equal(translate('recoveryAnnouncement', 'en', { title: '$& <img>' }), 'Transmission recovered. $& <img>.');
+  assert.equal(translate('recoveryAnnouncement', 'en', Object.create({ title: 'inherited' })),
+    'Transmission recovered. {title}.');
+});
+
 test('unavailable storage and read or write failures leave switching functional', () => {
   const disabled = {
     getItem() { throw new Error('storage blocked'); },
@@ -89,7 +96,7 @@ test('a throwing or reentrant subscriber cannot disrupt the current change', (t)
 test('declarative translation changes text and lang without replacing nested markup', () => {
   const language = createLanguageController({ storage: null });
   const leaf = (key, text, childElementCount = 0) => ({
-    getAttribute: () => key, textContent: text, childElementCount,
+    getAttribute: (name) => name === 'data-i18n' ? key : null, textContent: text, childElementCount,
   });
   const home = { ...leaf('returnHome', 'Home'), href: '/' };
   const unknown = leaf('unknown', 'Keep the authored copy');
@@ -106,6 +113,20 @@ test('declarative translation changes text and lang without replacing nested mar
   language.apply(root);
   assert.equal(home.lang, 'en');
   assert.equal(home.textContent, 'Return to Main Station');
+});
+
+test('declarative accessible names keep existing controls and decorative children intact', () => {
+  const language = createLanguageController({ storage: null });
+  const attributes = new Map([['data-i18n-aria-label', 'frequencyDecrease']]);
+  const button = {
+    textContent: '−', childElementCount: 1,
+    getAttribute: (key) => attributes.get(key), setAttribute: (key, value) => attributes.set(key, value),
+  };
+  const root = { querySelectorAll: () => [button] };
+  language.setLanguage('hi');
+  language.apply(root);
+  assert.equal(attributes.get('aria-label'), 'आवृत्ति 0.1 मेगाहर्ट्ज़ घटाएँ');
+  assert.equal(button.textContent, '−');
 });
 
 test('browser binding tolerates blocked storage and updates document language and pressed state', async (t) => {

@@ -62,11 +62,14 @@ export function suggestDestinations(input) {
 }
 
 function bilingual(element, english, hindi) {
+  const primary = document.createElement('span');
+  primary.lang = 'en';
+  primary.textContent = english;
   const translation = document.createElement('span');
   translation.className = 'shunya-recovery__translation';
   translation.lang = 'hi';
   translation.textContent = hindi;
-  element.append(document.createTextNode(english), translation);
+  element.append(primary, document.createTextNode(' '), translation);
   return element;
 }
 

@@ -45,3 +45,23 @@
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #182c22;
 }
+
+[data-shunya-page="not-found"] .tune-label [data-i18n] {
+  color: inherit;
+}
+
+html[lang="en"] :is(.nameboard-code, .station-clock, .status, [data-shunya-page="not-found"] .incident-name,
+  [data-shunya-page="not-found"] .error-sub, [data-shunya-page="not-found"] #signal-state,
+  [data-shunya-page="not-found"] .screen-bottom [data-i18n]) {
+  text-transform: uppercase;
+}
+
+:is(.masthead, [data-shunya-page="not-found"]) :is([data-i18n][lang="hi"], #fragment-title[lang="hi"],
+  #fragment-text[lang="hi"], #signal-state[lang="hi"], #clue[lang="hi"], #feedback[lang="hi"]) {
+  font-family: "Nirmala UI", Mangal, system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+html[lang="hi"] [data-shunya-page="not-found"] .incident h1 {
+  line-height: 1.18;
+}

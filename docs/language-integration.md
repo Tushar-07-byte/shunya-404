@@ -1,6 +1,6 @@
 # SHUNYA language integration
 
-Ticket branding and its PNG carry English and Hindi side by side. The enquiry board also renders paired labels, while `lore.js` stores paired narrative fields. The live starter receiver and page copy are primarily English. The language module provides shared UI labels and a common preference; the narrative text and railway signage remain owned by their existing components.
+The integrated 404 uses the shared switch in the station header. It translates the page copy, navigation, receiver controls and instructions, the recovered transmission, and the ticket heading and controls. The enquiry board and station signs retain both languages with their own `lang` attributes. Ticket field captions, the VOID stamp, ticket error messages, and the PNG layout retain their English text and the original bilingual branding. Secondary pages and decorative receiver markings retain their current copy.
 
 ## Frontend setup
 
@@ -37,43 +37,25 @@ Leave fixed signage outside `data-i18n` and mark each language explicitly. Mark 
 
 ## Receiver integration
 
-From `public/assets/receiver.js`, use the relative import below. Reuse the entry selected by the lore integration. Call `bindRecoveredCopy(entry)` when that entry is first revealed, call its returned cleanup function on reset or when replacing the entry, and keep the receiver’s existing reveal and focus logic.
+The receiver imports the shared `language` singleton and selects the lore entry once per page. Its subscription updates the hint, signal status, tuning instructions, and accessible frequency text. Once a transmission has been recovered, the same subscription rewrites the existing title and message nodes with the cached entry's localized fields. The signal state and ticket are independent of the language preference.
 
-```js
-import { language } from './language.js';
-
-function bindRecoveredCopy(entry) {
-  function render(locale) {
-    const title = document.getElementById('fragment-title');
-    const message = document.getElementById('fragment-text');
-    title.textContent = locale === 'hi' ? entry.titleHi : entry.title;
-    message.textContent = locale === 'hi' ? entry.messageHi : entry.message;
-    title.lang = locale;
-    message.lang = locale;
-  }
-
-  render(language.getLanguage());
-  return language.subscribe(render);
-}
-```
-
-For dynamic control labels, use `language.t('reset')`, `language.t('soundOn')`, or `language.t('soundOff')` according to the existing state. Update the text and any corresponding accessible name in place. Keep the live announcement tied to the actual signal-recovered event and use `language.t('transmissionRecovered')` when it fires. A language listener should update copy without calling the tuner, reset handler, ticket generation, or archive reveal again.
-
-The existing ticket and enquiry modules will continue rendering as they do today. Their owners can optionally subscribe to translate interactive labels in place while keeping the currently revealed ticket, working links, and fixed bilingual branding. The ticket PNG and any hardcoded receiver or audio messages require separate changes to localize. The shared module does not alter the current URL, fetch data, reload the document, or write anything to the receiver.
+Language switching leaves the live announcement alone. The next actual lock or reset announces in the active language. Keep subscriptions limited to text and labels so they preserve tuner, clue, ticket, and enquiry state.
 
 ## API and label keys
 
 - `language.getLanguage()` returns `en` or `hi`. English is used unless a valid preference exists in local storage under `shunya.language`. If storage is blocked, the choice lasts for the current page.
 - `language.setLanguage(locale)` returns `true` when the language changes. Invalid values, repeats, and synchronous calls made from inside a notification return `false`.
 - `language.subscribe(listener)` synchronously notifies on changes and returns an unsubscribe function. Read `getLanguage()` for the initial render. A throwing listener is logged and other listeners still run.
-- `language.t(key)` looks up a label in the selected language. `translate(key, locale)` looks it up without changing the preference. Lookup falls back to English, then the string key. Non-string keys yield an empty string.
-- `language.apply(root)` translates known `data-i18n` keys within a document or subtree, including the root if marked. Use it for newly inserted content. It preserves authored text on unknown keys and skips elements containing child elements. The browser entry applies translations automatically on startup and on each switch.
+- `language.t(key, values)` looks up a label in the selected language. `translate(key, locale, values)` looks it up without changing the preference. The optional `values` fills named placeholders in text strings. Lookup falls back to English, then the string key. Non-string keys yield an empty string.
+- `language.apply(root)` translates known `data-i18n` text keys and `data-i18n-aria-label` accessible names within a document or subtree, including the root if marked. Use it for newly inserted content. It preserves authored text on unknown keys and skips text replacement for elements containing child elements. The browser entry applies translations automatically on startup and on each switch.
 - `createLanguageController({ storage })` creates an independent controller. Use `storage: null` for an in-memory instance or pass a storage adapter for testing. Production components share the exported `language` instance.
 
 Core keys are `pageNotFound`, `destinationMissing`, `requestedDestination`, `returnHome`, `stationOffRecords`, `signalCabin`, `recoverFinalTransmission`, `signalStrength`, `transmissionRecovered`, `reset`, `soundOn`, `soundOff`, `lostPassengerTicket`, `destinationEnquiry`, `noMatchingDestination`, `proceedToDestination`, `keepTicket`, and `platformZero`.
 
 ## Verification and AI assistance
 
-After integration, use Tab, Enter and Space to switch languages at desktop and mobile widths. Check focus, pressed state, pronunciation with a screen reader, persistence on revisit, and the static Home link with JavaScript disabled. While a signal is locked and a ticket is open, switch twice and check that the frequency, recovered entry, ticket ID, and reveal state are preserved. Browser checks remain pending until the feature is wired into the page.
+See [the release checklist](../TESTING.md) for observed Chrome results and the steps for screen-reader and physical-device verification.
 
 On 2026-11-29, Codex inspected the existing bilingual components, implemented the language controller and switch styles, drafted the shared English and Hindi UI labels, wrote automated tests and integration instructions, and ran the local Node and routing checks.
+
+For the 404 integration, Codex wired the switch and localized live labels, added tests for state preservation, and verified the visitor flow in local headless Chrome.

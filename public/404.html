@@ -5,22 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101310">
 <meta name="robots" content="noindex">
-<title>404 — SHUNYA / The Station That Never Existed</title>
+<title data-i18n="errorPageTitle">404 — SHUNYA / The Station That Never Existed</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/ticket.css">
 <link rel="stylesheet" href="/assets/recovery.css">
+<link rel="stylesheet" href="/assets/language.css">
+<script type="module" src="/assets/language.js"></script>
 <script type="module" src="/assets/ticket.js"></script>
 <script type="module" src="/assets/recovery.js"></script>
 <script type="module" src="/assets/receiver.js"></script>
+<script type="module" src="/assets/platform-zero.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skipToContent">Skip to content</a>
 
 <header class="masthead">
   <div class="wrap masthead-inner">
     <!-- Weathered Bilingual Railway Nameboard -->
-    <a class="station-nameboard" href="/" aria-label="SHUNYA Railway Station - Return to safe tracks">
+    <a class="station-nameboard" href="/" aria-label="SHUNYA Railway Station — Return to Main Station" data-i18n-aria-label="stationHomeLabel">
       <span class="nameboard-bolt tl" aria-hidden="true"></span>
       <span class="nameboard-bolt tr" aria-hidden="true"></span>
       <span class="nameboard-bolt bl" aria-hidden="true"></span>
@@ -34,23 +37,27 @@
       </div>
       <div class="nameboard-text">
         <span class="nameboard-hindi" lang="hi">शून्य</span>
-        <span class="nameboard-english">SHUNYA</span>
-        <span class="nameboard-code">STATION CODE: SH-404</span>
+        <span class="nameboard-english" lang="en">SHUNYA</span>
+        <span class="nameboard-code" data-i18n="stationCode">STATION CODE: SH-404</span>
       </div>
     </a>
 
     <div class="status-cluster">
-      <div class="station-clock" title="Station Clock frozen at the Platform Zero Incident">
+      <div class="station-clock">
         <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/>
           <polyline points="12 6 12 12 16 14"/>
         </svg>
-        <span>TIME: 04:04 AM [STOPPED]</span>
+        <span data-i18n="stoppedClock">TIME: 04:04 AM [STOPPED]</span>
       </div>
       <span class="status">
         <span class="dot" aria-hidden="true"></span>
-        STATUS: OFF THE RECORDS
+        <span data-i18n="stationOffRecords">Station off the records</span>
       </span>
+      <div data-shunya-language role="group" aria-label="Language" hidden>
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिंदी</button>
+      </div>
     </div>
   </div>
 </header>
@@ -59,41 +66,60 @@
   <!-- LEFT COLUMN: Incident Report & Lost Destination -->
   <section class="incident" aria-labelledby="heading">
     <div class="incident-badge">
-      <span class="eyebrow"><span class="red">●</span> THE PLATFORM ZERO INCIDENT <span id="incident-id">/ SH-404</span></span>
+      <span class="eyebrow"><span class="red" aria-hidden="true">●</span> <span class="incident-name" data-i18n="incidentName">The Platform Zero Incident</span> <span id="incident-id">/ SH-404</span></span>
     </div>
 
     <div class="error-number" aria-hidden="true">
       404<span>.</span>
-      <span class="error-sub">SIGNAL LOST</span>
+      <span class="error-sub" data-i18n="signalLost">Signal lost</span>
     </div>
 
     <h1 id="heading">
-      <span class="sr-only">404: </span>Your destination<br>
-      <em>no longer exists.</em>
+      <span class="sr-only">404: </span><span data-i18n="destinationHeadingLead">Your destination</span><br>
+      <em data-i18n="destinationHeadingEnd">no longer exists.</em>
     </h1>
 
-    <p class="intro">
+    <p class="intro" data-i18n="errorIntro">
       The address you requested could not be found. You have arrived at SHUNYA, an Indian railway junction that disappeared from official records at 04:04 AM.
     </p>
 
     <div class="address">
-      <span class="eyebrow">LAST KNOWN DESTINATION (STATION REGISTER)</span>
-      <code id="lost-path">Unknown address</code>
+      <span class="eyebrow" data-i18n="requestedDestination">Requested destination</span>
+      <code id="lost-path" dir="ltr">Unknown address</code>
     </div>
 
     <a class="primary" href="/">
-      <span>RETURN TO A KNOWN STATION</span>
+      <span data-i18n="returnHome">Return to Main Station</span>
       <span class="primary-arrow" aria-hidden="true">↗</span>
     </a>
 
     <div data-shunya-recovery></div>
 
-    <p class="note">
+    <p class="note" data-i18n="homeReassurance">
       You are not trapped here. Station Master Devendra Rao’s signal cabin still transmits, guiding lost travelers back home.
     </p>
 
     <!-- Lost Passenger Ticket mount point -->
     <div data-shunya-ticket></div>
+
+    <details class="platform-zero" id="platform-zero" hidden>
+      <summary aria-controls="platform-zero-entry">
+        <span class="platform-zero__number">0</span>
+        <span>
+          <span class="eyebrow platform-zero__label" data-i18n="registerCarbonCopy">Station register / carbon copy</span>
+          <span data-i18n="unlistedFolio">Unlisted folio</span>
+        </span>
+      </summary>
+      <section class="fragment platform-zero__entry" id="platform-zero-entry" aria-labelledby="platform-zero-title">
+        <div class="platform-zero__meta">
+          <span class="eyebrow red platform-zero__stamp" data-i18n="omittedFromTimetable">Omitted from timetable</span>
+          <span class="platform-zero__reference" id="platform-zero-reference" lang="en"></span>
+        </div>
+        <h2 id="platform-zero-title"></h2>
+        <p id="platform-zero-message"></p>
+        <p class="platform-zero__note" id="platform-zero-clue"></p>
+      </section>
+    </details>
 
     <noscript>
       <p class="note">The signal cabin instruments require JavaScript. The station recovery link above works without it.</p>
@@ -109,10 +135,10 @@
 
     <div class="receiver-top">
       <div>
-        <span class="cabin-tag">CABIN HARDWARE / SH-404</span>
-        <h2 id="receiver-title">Telegraph Signal Cabin</h2>
+        <span class="cabin-tag" lang="en">CABIN HARDWARE / SH-404</span>
+        <h2 id="receiver-title" data-i18n="signalCabin">Signal cabin</h2>
       </div>
-      <span class="serial">RX–404 / CABIN 01<br>DEVENDRA RAO, S.M.</span>
+      <span class="serial" lang="en">RX–404 / CABIN 01<br>DEVENDRA RAO, S.M.</span>
     </div>
 
     <!-- Mechanical Signal Levers Display -->
@@ -145,8 +171,8 @@
     <div class="instrument">
       <div class="screen">
         <div class="screen-top">
-          <span>OSC / CABIN RELAY</span>
-          <span id="signal-state">SEARCHING</span>
+          <span lang="en">OSC / CABIN RELAY</span>
+          <span id="signal-state">Searching</span>
         </div>
 
         <svg viewBox="0 0 360 100" class="wave" aria-hidden="true">
@@ -162,11 +188,11 @@
 
         <div class="readout">
           <output id="frequency" for="tuner" aria-live="off">30.0</output>
-          <span>MHz</span>
+          <span lang="en">MHz</span>
         </div>
 
         <div class="screen-bottom">
-          <span>SIGNAL STRENGTH</span>
+          <span data-i18n="signalStrength">Signal strength</span>
           <span id="strength-text">0%</span>
         </div>
 
@@ -177,7 +203,7 @@
 
       <div id="controls" hidden>
         <div class="dial-row">
-          <button id="minus" class="step" type="button" aria-label="Decrease frequency by 0.1 megahertz">−</button>
+          <button id="minus" class="step" type="button" aria-label="Decrease frequency by 0.1 megahertz" data-i18n-aria-label="frequencyDecrease">−</button>
 
           <div class="dial" aria-hidden="true">
             <svg viewBox="0 0 180 180">
@@ -192,11 +218,11 @@
             </svg>
           </div>
 
-          <button id="plus" class="step" type="button" aria-label="Increase frequency by 0.1 megahertz">+</button>
+          <button id="plus" class="step" type="button" aria-label="Increase frequency by 0.1 megahertz" data-i18n-aria-label="frequencyIncrease">+</button>
         </div>
 
         <label class="tune-label" for="tuner">
-          Cabin tuner dial <span>30–50 MHz</span>
+          <span data-i18n="tunerDial">Cabin tuner dial</span> <span lang="en">30–50 MHz</span>
         </label>
         <input type="range" id="tuner" min="300" max="500" step="1" value="300" aria-valuetext="30.0 megahertz">
 
@@ -210,9 +236,9 @@
 
         <div class="tools">
           <button type="button" id="hint" aria-expanded="false" aria-controls="clue">
-            Inspect telegraph register <span aria-hidden="true">↘</span>
+            <span data-i18n="inspectRegister">Inspect telegraph register</span> <span aria-hidden="true">↘</span>
           </button>
-          <button type="button" id="reset">Reset instruments</button>
+          <button type="button" id="reset" data-i18n="reset">Reset</button>
         </div>
 
         <p id="clue" class="clue" hidden></p>
@@ -222,10 +248,10 @@
 
     <!-- Aged Station Master's Telegram -->
     <div id="fragment" class="fragment" hidden>
-      <div class="eyebrow red">● TELEGRAM RECOVERED // CABIN SH-404</div>
+      <div class="eyebrow red"><span aria-hidden="true">●</span> <span data-i18n="transmissionRecovered">Transmission recovered</span></div>
       <h3 id="fragment-title" lang="en"></h3>
       <p id="fragment-text" lang="en"></p>
-      <div class="fragment-end">
+      <div class="fragment-end" lang="en">
         <span>TRANSMITTED VIA SHUNYA SIGNAL CABIN</span>
         <span>ARCHIVED ✓</span>
       </div>
@@ -233,7 +259,7 @@
 
     <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
 
-    <div class="receiver-bottom">
+    <div class="receiver-bottom" lang="en">
       <span>TELEGRAPH LINE 04 / PASSENGER FREQUENCY</span>
       <span>CABIN SH-404</span>
     </div>
@@ -241,13 +267,13 @@
 </main>
 
 <footer class="wrap footer">
-  <div class="footer-disclaimer">
+  <div class="footer-disclaimer" lang="en">
     <span>SHUNYA — SH-404 <span class="red">//</span> A fictional railway station that never existed. Your destination is lost. Your way home isn't.</span>
   </div>
-  <nav aria-label="Station Directory">
-    <a href="/">Platform</a>
-    <a href="/archive">Station Archive</a>
-    <a href="/about">Station Master</a>
+  <nav aria-label="Station Directory" data-i18n-aria-label="stationDirectory">
+    <a href="/" data-i18n="mainStation">Main Station</a>
+    <a href="/archive" data-i18n="stationArchive">Station Archive</a>
+    <a href="/about" data-i18n="stationMaster">Station Master</a>
   </nav>
 </footer>
 </body>

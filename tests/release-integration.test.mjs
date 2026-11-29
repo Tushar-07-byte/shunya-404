@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { selectTransmission } from '../public/assets/lore.js';
+import { language } from '../public/assets/language.js';
+import { PLATFORM_ZERO, selectTransmission } from '../public/assets/lore.js';
 import { makeSignal } from '../public/assets/signals.js';
 
 const html = await readFile(new URL('../public/404.html', import.meta.url), 'utf8');
@@ -34,6 +35,9 @@ async function initialize(t, pathname) {
     .map(([, tag, id]) => [id, new Element(tag, /\shidden\b/.test(tag))]));
   const recovery = new Element('div');
   const cabin = new Element('section');
+  const folio = elements.get('platform-zero');
+  folio.open = /\sopen\b/.test(folio.tag);
+  folio.querySelector = (selector) => elements.get(selector.slice(1)) ?? null;
   const location = {
     pathname,
     get search() { assert.fail('The feature must use only the pathname'); },
@@ -49,14 +53,21 @@ async function initialize(t, pathname) {
     createElement: (tag) => new Element(tag),
     createTextNode: (textContent) => ({ textContent }),
   };
+  const subscribe = language.subscribe;
+  t.mock.method(language, 'subscribe', (listener) => {
+    const unsubscribe = subscribe(listener);
+    t.after(unsubscribe);
+    return unsubscribe;
+  });
   for (const [key, value] of Object.entries({ document, location, window: { location } })) {
     const previous = Object.getOwnPropertyDescriptor(globalThis, key);
     Object.defineProperty(globalThis, key, { configurable: true, value });
     t.after(() => previous ? Object.defineProperty(globalThis, key, previous) : Reflect.deleteProperty(globalThis, key));
   }
-  const query = `?integration=${encodeURIComponent(pathname)}`;
+  const query = `?integration=${encodeURIComponent(t.name)}`;
   await import(`../public/assets/receiver.js${query}`);
   await import(`../public/assets/recovery.js${query}`);
+  await import(`../public/assets/platform-zero.js${query}`);
   return { get: (id) => elements.get(id), recovery };
 }
 
@@ -74,6 +85,52 @@ test('the 404 initializes the receiver and shows one allowlisted recovery interf
   assert.equal(get('fragment').hidden, true);
   assert.deepEqual(linkTargets(recovery), ['/about', '/']);
   assert.equal(recovery.children.length, 1);
+});
+
+test('switching language preserves tuning, hint state, the selected lore, and the existing enquiry', async (t) => {
+  const path = '/abotu';
+  const { get, recovery } = await initialize(t, path);
+  const signal = makeSignal(path);
+  const entry = selectTransmission(path);
+  const tuner = get('tuner');
+  const message = get('fragment-text');
+  const board = recovery.children[0];
+  const waveform = get('wave-line').attributes.get('points');
+  get('hint').dispatch('click');
+
+  try {
+    language.setLanguage('hi');
+    assert.equal(tuner.value, String(signal.initial));
+    assert.equal(get('wave-line').attributes.get('points'), waveform);
+    assert.equal(get('clue').hidden, false);
+    assert.match(get('clue').textContent, /मेगाहर्ट्ज़/);
+    assert.equal(get('signal-state').textContent, 'सिग्नल की तलाश');
+    assert.equal(get('fragment').hidden, true);
+
+    tuner.value = String(signal.target);
+    tuner.dispatch('input');
+    assert.equal(get('fragment').attributes.get('data-transmission-id'), entry.id);
+    assert.equal(message.textContent, entry.messageHi);
+    assert.equal(message.lang, 'hi');
+    assert.equal(get('signal-state').textContent, 'सिग्नल मिल गया');
+    assert.equal(get('announcement').lang, 'hi');
+    const announcement = get('announcement').textContent;
+    const lockedWaveform = get('wave-line').attributes.get('points');
+
+    language.setLanguage('en');
+    assert.equal(tuner.value, String(signal.target));
+    assert.equal(get('wave-line').attributes.get('points'), lockedWaveform);
+    assert.equal(get('fragment').attributes.get('data-transmission-id'), entry.id);
+    assert.equal(get('fragment').hidden, false);
+    assert.equal(message.textContent, entry.message);
+    assert.equal(message.lang, 'en');
+    assert.equal(get('signal-state').textContent, 'Signal locked');
+    assert.deepEqual(get('announcement').textWrites, [announcement]);
+    assert.equal(recovery.children[0], board);
+    assert.deepEqual(linkTargets(board), ['/about', '/']);
+  } finally {
+    language.setLanguage('en');
+  }
 });
 
 test('locking and relocking reveal the same lore and announce once per recovery', async (t) => {
@@ -107,6 +164,45 @@ test('locking and relocking reveal the same lore and announce once per recovery'
   assert.deepEqual(get('fragment-title').textWrites, [expected.title, expected.title]);
   assert.deepEqual(get('fragment-text').textWrites, [expected.message, expected.message]);
   assert.deepEqual(get('announcement').textWrites, [announcement, 'Receiver reset.', announcement]);
+});
+
+test('Platform Zero uses the authored record and changes language without moving receiver state', async (t) => {
+  const path = '/railway/platform/13';
+  const { get } = await initialize(t, path);
+  const folio = get('platform-zero');
+  const receiverFragment = get('fragment');
+  assert.equal(folio.hidden, false);
+  assert.equal(folio.open, false);
+  assert.equal(get('platform-zero-reference').textContent, `${PLATFORM_ZERO.id} / ${PLATFORM_ZERO.timestamp}`);
+  assert.equal(get('platform-zero-title').textContent, PLATFORM_ZERO.title);
+  assert.equal(get('platform-zero-message').textContent, PLATFORM_ZERO.message);
+  assert.equal(get('platform-zero-clue').textContent, PLATFORM_ZERO.clue);
+
+  const frequency = String(makeSignal(path).target);
+  get('tuner').value = frequency;
+  get('tuner').dispatch('input');
+  const selected = receiverFragment.attributes.get('data-transmission-id');
+  const announcement = get('announcement').textContent;
+  folio.open = true;
+  try {
+    language.setLanguage('hi');
+    assert.equal(folio.open, true);
+    assert.equal(get('platform-zero-title').textContent, PLATFORM_ZERO.titleHi);
+    assert.equal(get('platform-zero-message').lang, 'hi');
+    assert.equal(get('platform-zero-message').textContent, PLATFORM_ZERO.messageHi);
+    assert.equal(get('platform-zero-clue').textContent, PLATFORM_ZERO.clueHi);
+    assert.equal(get('tuner').value, frequency);
+    assert.equal(receiverFragment.hidden, false);
+    assert.equal(receiverFragment.attributes.get('data-transmission-id'), selected);
+    assert.equal(get('announcement').textContent, announcement);
+
+    folio.open = false;
+    language.setLanguage('en');
+    assert.equal(folio.open, false);
+    assert.equal(get('platform-zero-message').textContent, PLATFORM_ZERO.message);
+  } finally {
+    language.setLanguage('en');
+  }
 });
 
 for (const pathname of ['/about/%ZZ', '/about/<img src=x>', '/about/%3Cimg%3E']) {
