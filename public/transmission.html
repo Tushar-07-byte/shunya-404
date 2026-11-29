@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 · The Last Transmission</title>
+<style>
+:root{color-scheme:dark;--red:#e0153a;--glow:#9fe8e0;--bg:#050304;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#d8cfd0;font-family:"Courier New",monospace;min-height:100%}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 30%,#1c0a0e 0%,#050304 70%)}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#000 100%);z-index:5}
+#flick{position:fixed;inset:0;pointer-events:none;z-index:6;background:#fff;opacity:0;mix-blend-mode:overlay}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 40px;position:relative}
+h1{font-size:12px;letter-spacing:.4em;color:#7a5a60;text-align:center;margin:0 0 18px;font-weight:400}
+.rec{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;animation:blink 1.2s steps(2) infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:.1}}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.tv{flex:1 1 280px;max-width:340px;background:#1b1618;border-radius:14px;padding:12px 12px 20px;box-shadow:0 0 0 2px #2a2225,0 20px 40px #000;position:relative}
+.tv:nth-child(3){background:#2a0d12}
+.scr{height:200px;border-radius:40px/30px;background:#0b1a1a;position:relative;overflow:hidden;box-shadow:inset 0 0 40px #000,0 0 18px #3ab0a540;color:var(--glow);padding:18px 16px;font-size:13px;line-height:1.5;text-shadow:0 0 6px #5fd;animation:crt 4s infinite}
+.scr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0006 0 1px,transparent 1px 3px);pointer-events:none;z-index:2}
+.scr::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,transparent 55%,#000b);z-index:2;pointer-events:none}
+@keyframes crt{0%,92%,100%{filter:none}93%{filter:brightness(1.6) contrast(1.4)}95%{filter:brightness(.5)}}
+.off .scr{animation:none;background:#050808;color:transparent;text-shadow:none}
+.off .scr *{visibility:hidden}
+.lbl{font-size:10px;letter-spacing:.3em;color:#6d5a5e;text-align:center;margin-top:10px}
+.big{font-size:54px;font-weight:700;color:var(--red);text-shadow:0 0 10px var(--red);line-height:1;text-align:center;margin-top:4px}
+.sm{font-size:11px;word-break:break-all;opacity:.85}
+#wave{position:absolute;left:0;bottom:0;width:100%;height:90px;z-index:1}
+#tx{position:relative;z-index:1;min-height:90px}
+.glitch{animation:gl .35s steps(3)}
+@keyframes gl{0%{transform:translate(-4px,2px) skewX(6deg);filter:hue-rotate(90deg)}50%{transform:translate(5px,-2px);filter:invert(1)}100%{transform:none}}
+.clue{margin:0 0 7px;color:#ff8a9d;text-shadow:0 0 6px var(--red);font-size:12px}
+.clue.lock{color:#4a3a3d;text-shadow:none;letter-spacing:.2em}
+#shadow{position:absolute;right:-30px;bottom:-10px;width:120px;height:190px;background:radial-gradient(ellipse 30% 22% at 50% 20%,#000 98%,transparent 100%),radial-gradient(ellipse 45% 55% at 50% 75%,#000 98%,transparent 100%);opacity:0;z-index:1;transition:opacity .25s}
+.desk{height:26px;background:linear-gradient(#3a1f1c,#1c0e0d);border-radius:4px;max-width:1040px;margin:14px auto 0;box-shadow:0 14px 30px #000}
+.mic{position:relative;display:block;margin:-96px auto 0;width:70px;cursor:pointer;background:none;border:0;padding:0;z-index:3;filter:drop-shadow(0 0 8px #e0153a55);transition:filter .2s}
+.mic:hover,.mic.live{filter:drop-shadow(0 0 14px var(--red))}
+.mic.live svg{animation:blink 1s steps(2) infinite}
+.panel{max-width:620px;margin:26px auto 0;background:#150f11;border:1px solid #2e2024;border-radius:12px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:11px;letter-spacing:.3em;font-weight:400;color:#8a6a70}
+.tune{display:flex;align-items:center;gap:14px}
+#freq{font-size:26px;color:var(--glow);min-width:105px;text-shadow:0 0 8px #5fd}
+input[type=range]{flex:1;accent-color:var(--red);height:34px}
+.dec{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dec input[type=number]{width:54px;height:54px;background:#050304;border:1px solid #4a2a30;color:var(--red);font:700 26px monospace;text-align:center;border-radius:6px}
+button.act{background:var(--red);color:#fff;border:0;padding:14px 20px;font:700 12px monospace;letter-spacing:.2em;border-radius:6px;cursor:pointer}
+button.act:disabled{background:#3a2a2d;color:#7a6a6d;cursor:not-allowed}
+.hint{font-size:12px;color:#8a6a70;margin:10px 0 0;line-height:1.6}
+#step{text-align:center;font-size:12px;color:#8a6a70;margin:16px 0 0;min-height:18px}
+#fin{display:none;position:fixed;inset:0;z-index:30;background:#000;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;gap:24px}
+#fin.on{display:flex}
+#fin p{max-width:520px;line-height:1.9;font-size:15px;color:#cfc6c7;margin:0;white-space:pre-line}
+#fin a{color:#fff;background:var(--red);padding:14px 22px;text-decoration:none;letter-spacing:.2em;font-size:12px;border-radius:6px;font-weight:700}
+@media(max-width:600px){.mic{margin-top:-80px}.big{font-size:44px}}
+</style></head>
+<body>
+<div id="vig"></div><div id="flick"></div>
+
+<div class="wrap">
+  <h1><span class="rec"></span>STATION 7 · ABANDONED · LIVE</h1>
+  <div class="row" id="tvs">
+    <div class="tv"><div class="scr">
+      <div class="big">404</div>
+      <div style="text-align:center;margin-bottom:8px">Page not found</div>
+      <div class="sm">REQ: <span id="url"></span></div>
+      <div class="sm" id="sys">SYS: NO CARRIER</div>
+    </div><div class="lbl">MONITOR 1 · SYSTEM</div></div>
+
+    <div class="tv"><div class="scr">
+      <div id="tx">&gt; waiting for transmission…</div>
+      <canvas id="wave" width="320" height="90"></canvas>
+    </div><div class="lbl">MONITOR 2 · SIGNAL</div></div>
+
+    <div class="tv"><div class="scr">
+      <div style="font-size:10px;letter-spacing:.3em;margin-bottom:8px;color:#ff8a9d">OPERATOR LOG</div>
+      <div id="log"></div><div id="shadow"></div>
+    </div><div class="lbl">MONITOR 3 · ARCHIVE</div></div>
+  </div>
+  <div class="desk"></div>
+  <button class="mic" id="mic" aria-label="Microphone">
+    <svg viewBox="0 0 70 110" width="70"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#555"/><stop offset=".5" stop-color="#ddd"/><stop offset="1" stop-color="#444"/></linearGradient></defs>
+    <rect x="18" y="4" width="34" height="56" rx="17" fill="url(#g)"/><g stroke="#222" stroke-width="1.5"><path d="M18 20h34M18 30h34M18 40h34"/></g>
+    <rect x="31" y="60" width="8" height="34" fill="#888"/><ellipse cx="35" cy="102" rx="26" ry="6" fill="#444"/></svg>
+  </button>
+  <div id="step">Power is on. Something is listening. Click the microphone.</div>
+
+  <div class="panel">
+    <h2>RADIO TUNER</h2>
+    <div class="tune"><div id="freq">88.0</div><input type="range" id="dial" min="87.5" max="108" step="0.1" value="88" disabled></div>
+    <p class="hint" id="th">Dial locked. The microphone must wake first.</p>
+  </div>
+  <div class="panel">
+    <h2>SECRET SIGNAL DECODER</h2>
+    <div class="dec"><input type="number" min="0" max="9" id="d0" disabled><input type="number" min="0" max="9" id="d1" disabled><input type="number" min="0" max="9" id="d2" disabled>
+    <button class="act" id="go" disabled>DECODE</button></div>
+    <p class="hint" id="dh">Three clues required. 0 / 3 recovered.</p>
+  </div>
+</div>
+
+<div id="fin"><p id="ft"></p><a href="/" id="home" style="display:none">RETURN TO THE LIVING WORLD</a></div>
+
+<script>
+const $=id=>document.getElementById(id);
+$("url").textContent=location.pathname+location.search||"/unknown";
+const W=["ZERO","ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE"];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const FR=[R(880,925),R(945,1000),R(1020,1075)].map(x=>x/10);
+const DG=[];while(DG.length<3){const d=R(1,9);if(!DG.includes(d))DG.push(d)}
+const CODE=DG.join("");
+const TPL=[d=>`…the operator left at ${W[d]} in the morning. Nobody saw him go.`,d=>`…channel ${W[d]} never stopped broadcasting. It is still talking.`,d=>`…the last tape was labelled ${W[d]}. He kept it.`];
+const CLUES=FR.map((f,i)=>({f,t:TPL[i](DG[i]),l:`“…${W[DG[i]]}…”`,n:DG[i]}));
+const found=new Set();let micDone=false,ac,noise,ng,osc,og,tone=null;
+const log=$("log");
+function renderLog(){log.innerHTML=CLUES.map((c,i)=>`<div class="clue ${found.has(i)?"":"lock"}">${found.has(i)?c.l:"▒▒▒▒▒▒▒▒▒▒▒▒"}</div>`).join("")+(micDone?'<div class="clue">ORDER: AS THE SIGNAL RISES.</div>':"")}
+renderLog();
+
+function audioInit(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ noise=ac.createBufferSource();noise.buffer=b;noise.loop=true;ng=ac.createGain();ng.gain.value=.05;noise.connect(ng).connect(ac.destination);noise.start();
+ osc=ac.createOscillator();og=ac.createGain();og.gain.value=0;osc.type="sine";osc.connect(og).connect(ac.destination);osc.start();}
+function blip(f,d=.15,v=.08){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type="square";g.gain.value=v;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function glitch(){document.querySelectorAll(".scr").forEach(s=>{s.classList.remove("glitch");void s.offsetWidth;s.classList.add("glitch")});
+ const f=$("flick");f.style.opacity=.5;setTimeout(()=>f.style.opacity=0,90);if(ac){ng.gain.value=.4;setTimeout(()=>ng.gain.value=.05,300)}}
+let tt;function type(s){clearInterval(tt);const el=$("tx");el.textContent="> ";let i=0;tt=setInterval(()=>{el.textContent="> "+s.slice(0,++i);if(i>=s.length)clearInterval(tt)},35)}
+function speak(s,pitch=.1,rate=.6){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.pitch=pitch;u.rate=rate;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+function sys(s){$("sys").textContent="SYS: "+s}
+
+(function boot(){
+ sys("CARRIER DETECTED");
+ type("signal detected… 3 channels… someone is on the line");
+ glitch();
+ const wakeAudio=()=>{audioInit();if(ac&&ac.state==="suspended")ac.resume().catch(()=>{});};
+ wakeAudio();
+ ["pointerdown","click","keydown","touchstart"].forEach(e=>document.addEventListener(e,wakeAudio,{once:true}));
+})();
+
+$("mic").onclick=()=>{audioInit();if(ac&&ac.state==="suspended")ac.resume().catch(()=>{});glitch();blip(90,.4,.15);$("mic").classList.add("live");
+ const msg="Is anyone there? This is Station Seven. I hid three messages in the static. Find them in order as the signal rises. Then say it back to me.";
+ speak(msg);type(msg);sys("MIC LIVE · UNKNOWN VOICE");micDone=true;renderLog();
+ $("dial").disabled=false;$("th").textContent="Dial unlocked. Sweep slowly. The static thins near a signal.";
+ $("step").textContent="Tune the radio. Listen for the static to thin out.";
+ setTimeout(()=>{$("mic").classList.remove("live");sys("VOICE LOST")},9000)};
+
+$("dial").oninput=e=>{const v=+e.target.value;$("freq").textContent=v.toFixed(1);if(!ac)return;
+ let best=9;CLUES.forEach(c=>best=Math.min(best,Math.abs(c.f-v)));
+ ng.gain.value=Math.min(.18,.02+best*.06);
+ const idx=CLUES.findIndex(c=>Math.abs(c.f-v)<=.2);
+ if(idx>=0){og.gain.value=.05;osc.frequency.value=200+idx*160+Math.random()*10;
+  if(tone!==idx){tone=idx;glitch();type(CLUES[idx].t);speak(CLUES[idx].t.replace(/…/g,""),.05,.55);sys("LOCKED "+CLUES[idx].f+" MHz");
+   if(!found.has(idx)){found.add(idx);renderLog();
+    $("dh").textContent=`Three clues required. ${found.size} / 3 recovered.`;
+    if(found.size==3){["d0","d1","d2","go"].forEach(i=>$(i).disabled=false);$("step").textContent="All fragments recovered. Say it back to the station.";}}}
+ }else{og.gain.value=0;tone=null}};
+
+$("go").onclick=()=>{const v=[0,1,2].map(i=>$("d"+i).value).join("");
+ if(v===CODE){glitch();[300,400,520,700].forEach((f,i)=>setTimeout(()=>blip(f,.2,.1),i*160));
+  const t="Transmission restored.\n\nStation Seven went dark the night the operator called a number nobody owned.\nThat number was yours.\nYou were the last voice he was waiting for.\n\nThank you for answering.";
+  setTimeout(()=>{$("fin").classList.add("on");speak("Thank you for answering.",.1,.6);let i=0;const p=$("ft");const x=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(x);$("home").style.display="inline-block"}},45)},1000);
+ }else{glitch();blip(80,.5,.2);sys("DECODE FAILED");$("dh").textContent="ACCESS DENIED. The voice said: “as the signal rises.”";}};
+
+// ambient horror: random glitches + shadow
+setInterval(()=>{if(document.body.classList.contains("off"))return;if(Math.random()<.35)glitch()},6000);
+setInterval(()=>{if(document.body.classList.contains("off"))return;if(Math.random()<.4){const s=$("shadow");s.style.opacity=.9;setTimeout(()=>s.style.opacity=0,220+Math.random()*300)}},5000);
+
+// waveform
+const cv=$("wave"),c=cv.getContext("2d");let ph=0;
+(function draw(){c.clearRect(0,0,320,90);c.strokeStyle="#7fe8dc";c.lineWidth=1.5;c.beginPath();
+ const amp=tone!==null?28:8;for(let x=0;x<320;x+=2){const y=45+Math.sin(x*.05+ph)*amp*(tone!==null?1:Math.random())+(tone===null?(Math.random()-.5)*14:0);x?c.lineTo(x,y):c.moveTo(x,y)}
+ c.stroke();ph+=.25;requestAnimationFrame(draw)})();
+</script>
+</body></html>

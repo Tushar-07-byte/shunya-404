@@ -1,39 +1,100 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151714"><meta name="robots" content="noindex"><title>404 — DEAD AIR / Bureau of Lost Addresses</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><script type="module" src="/assets/receiver.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;background:#000;overflow:hidden}
+  video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover}
+  .pixel-btn{
+    position:fixed;
+    bottom:32px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    font-family:'Press Start 2P','Courier New',monospace;
+    font-size:clamp(11px,1.6vw,15px);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#fff;
+    background:#1b1b1b;
+    border:none;
+    padding:14px 24px;
+    cursor:pointer;
+    image-rendering:pixelated;
+    box-shadow:
+      0 -4px 0 0 #fff,
+      0 4px 0 0 #fff,
+      -4px 0 0 0 #fff,
+      4px 0 0 0 #fff,
+      0 8px 0 0 #555,
+      inset 0 -4px 0 0 #333;
+    transition:transform 0.06s steps(2),background 0.1s;
+    animation:pixel-blink 1.4s steps(2,start) infinite;
+  }
+  .pixel-btn:hover{
+    background:#2a2a2a;
+    color:#ffeb3b;
+  }
+  .pixel-btn:active{
+    transform:translateX(-50%) translateY(4px);
+    box-shadow:
+      0 -4px 0 0 #fff,
+      0 4px 0 0 #fff,
+      -4px 0 0 0 #fff,
+      4px 0 0 0 #fff,
+      0 4px 0 0 #555,
+      inset 0 -2px 0 0 #333;
+  }
+  @keyframes pixel-blink{
+    0%,100%{opacity:1}
+    50%{opacity:0.78}
+  }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead wrap"><a class="brand" href="/"><span class="brandmark" aria-hidden="true">◉</span><span>DEAD AIR<small>BUREAU OF LOST ADDRESSES</small></span></a><span class="status"><span class="dot" aria-hidden="true"></span> STATION OFF AIR</span></header>
-<main id="main" class="wrap layout">
-<section class="incident" aria-labelledby="heading">
-<div class="eyebrow"><span class="red">●</span> INCIDENT REPORT <span id="incident-id">/ 00404</span></div>
-<div class="error-number" aria-hidden="true">404<span>.</span></div>
-<h1 id="heading"><span class="sr-only">404: </span>This address<br>went <em>silent.</em></h1>
-<p class="intro">The page you requested could not be found. But something is still transmitting.</p>
-<div class="address"><span class="eyebrow">LAST KNOWN ADDRESS</span><code id="lost-path">Unknown address</code></div>
-<a class="primary" href="/">Return to homepage <span aria-hidden="true">↗</span></a>
-<div id="suggestion" class="suggestion" hidden>Nearby signal detected. Did you mean <a id="suggestion-link" href="/">Home</a>?</div>
-<p class="note">You can leave at any time. Recovering the signal is optional.</p>
-<noscript><p class="note">The receiver needs JavaScript. The homepage link works without it.</p></noscript>
-</section>
-<section class="receiver" aria-labelledby="receiver-title">
-<div class="receiver-top"><div><span class="eyebrow">FIELD EQUIPMENT / 07</span><h2 id="receiver-title">Signal receiver</h2></div><span class="serial">RX–404<br>1999 / MK I</span></div>
-<div class="instrument">
-<div class="screen"><div class="screen-top"><span>OSC / CH. 01</span><span id="signal-state">SEARCHING</span></div>
-<svg viewBox="0 0 360 100" class="wave" aria-hidden="true"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#273c30" stroke-width="0.8"/></pattern></defs><rect width="360" height="100" fill="url(#grid)"/><path d="M0 50H360" stroke="#41624a" stroke-dasharray="3 5"/><polyline id="wave-line" points="0,50 360,50" fill="none" stroke="#d98776" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>
-<div class="readout"><output id="frequency" for="tuner" aria-live="off">30.0</output><span>MHz</span></div><div class="screen-bottom"><span>SIGNAL STRENGTH</span><span id="strength-text">0%</span></div><div class="meter" aria-hidden="true"><span id="meter-fill"></span></div></div>
-<div id="controls" hidden>
-<div class="dial-row"><button id="minus" class="step" type="button" aria-label="Decrease frequency by 0.1 megahertz">−</button><div class="dial" aria-hidden="true"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="79" fill="none" stroke="#55594e" stroke-dasharray="1 7" stroke-width="9"/><path d="M90 7v12M173 90h-12M90 173v-12M7 90h12" stroke="#a7a58e" stroke-width="2"/><circle cx="90" cy="90" r="59" fill="#20231e" stroke="#66695d" stroke-width="2"/><circle cx="90" cy="90" r="50" fill="#30342c" stroke="#171a16" stroke-width="3"/><g id="needle" transform="rotate(-130 90 90)"><path d="M90 43V64" stroke="#e7dfcc" stroke-width="4" stroke-linecap="round"/></g><circle cx="90" cy="90" r="7" fill="#bdb9a5"/></svg></div><button id="plus" class="step" type="button" aria-label="Increase frequency by 0.1 megahertz">+</button></div>
-<label class="tune-label" for="tuner">Tune frequency <span>30–50 MHz</span></label><input type="range" id="tuner" min="300" max="500" step="1" value="300" aria-valuetext="30.0 megahertz"><div class="scale" aria-hidden="true"><span>30</span><span>35</span><span>40</span><span>45</span><span>50</span></div>
-<div class="tools"><button type="button" id="hint" aria-expanded="false" aria-controls="clue">Inspect worn label <span aria-hidden="true">↘</span></button><button type="button" id="reset">Reset receiver</button></div><p id="clue" class="clue" hidden></p><p id="feedback" class="feedback">Move the tuner to locate the lost broadcast.</p>
-</div>
-</div>
-<div id="fragment" class="fragment" hidden><div class="eyebrow red">● TRANSMISSION RECOVERED</div><h3 id="fragment-title"></h3><p id="fragment-text"></p><div class="fragment-end">END OF TRANSMISSION <span>✓</span></div></div><p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
-<div class="receiver-bottom"><span>NO AUDIO OUTPUT / SILENT MODE</span><span>◆ 07</span></div>
-</section>
-</main>
-<footer class="wrap footer"><span>© BUREAU OF LOST ADDRESSES <span class="red">//</span> FICTIONAL NETWORK</span><nav aria-label="Footer"><a href="/archive">Archive</a><a href="/about">About the station</a></nav></footer>
-</body></html>
+<video autoplay loop muted playsinline>
+  <source src="/assets/Video%20Project%20(1).mp4" type="video/mp4">
+</video>
+<button type="button" class="pixel-btn" id="press-key-btn">PRESS ANY KEY</button>
+<audio id="bg-audio" src="/assets/bg-sound.mp3" autoplay loop preload="auto" style="display:none" aria-hidden="true"></audio>
+<script>
+  (function () {
+    const audio = document.getElementById('bg-audio');
+    if (!audio) return;
+    audio.volume = 0.6;
+
+    const events = ['pointerdown', 'click', 'keydown', 'touchstart'];
+    const unlock = () => {
+      audio.play().catch(() => {});
+      events.forEach((e) => document.removeEventListener(e, unlock));
+    };
+
+    const tryPlay = () => {
+      const p = audio.play();
+      if (p !== undefined) {
+        p.catch(() => {
+          events.forEach((e) => document.addEventListener(e, unlock, { once: true }));
+        });
+      }
+    };
+
+    tryPlay();
+
+    const goNext = () => {
+      window.location.href = '/transmission.html';
+    };
+
+    const btn = document.getElementById('press-key-btn');
+    if (btn) btn.addEventListener('click', goNext);
+    document.addEventListener('keydown', goNext, { once: true });
+  })();
+</script>
+</body>
+</html>

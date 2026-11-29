@@ -20,3 +20,32 @@ tuner.addEventListener('input',()=>update(tuner.value));$('minus').addEventListe
 $('hint').addEventListener('click',()=>{const open=$('clue').hidden;$('clue').hidden=!open;$('hint').setAttribute('aria-expanded',String(open));});
 $('reset').addEventListener('click',()=>{recovered=false;$('fragment').hidden=true;$('clue').hidden=true;$('hint').setAttribute('aria-expanded','false');update(signal.initial);$('announcement').textContent='Receiver reset.';});
 update(signal.initial);$('controls').hidden=false;
+
+// Background audio — plays silently on page open, unlocks on first gesture if blocked
+(function startBgAudio() {
+  const audio = document.getElementById('bg-audio');
+  if (!audio) return;
+  audio.volume = 0.6;
+
+  const tryPlay = () => {
+    const promise = audio.play();
+    if (promise !== undefined) {
+      promise.catch(() => {
+        // Autoplay blocked by browser — resume on first user interaction
+        const events = ['click', 'keydown', 'touchstart', 'mousedown', 'scroll'];
+        const unlock = () => {
+          audio.play().catch(() => {});
+          events.forEach(e => document.removeEventListener(e, unlock));
+        };
+        events.forEach(e => document.addEventListener(e, unlock, { once: true }));
+      });
+    }
+  };
+
+  if (audio.readyState >= 2) {
+    tryPlay();
+  } else {
+    audio.addEventListener('canplaythrough', tryPlay, { once: true });
+    audio.load();
+  }
+})();
