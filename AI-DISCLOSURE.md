@@ -8,5 +8,6 @@ The team chose the theme, concept, stack, host and team size. Human editing, dep
 | --- | --- | --- |
 | 2026-11-29 | Team | Selected DEAD AIR, Haunted theme, vanilla web stack, Vercel, 3-person team |
 | 2026-11-29 | ChatGPT | Generated and locally checked Phase 1 starter, as described above |
+| 2026-11-29 | Codex | Integrated the reviewed frontend and deployment branches locally. Wired Destination Enquiry and deterministic lore into the existing 404 receiver, preserved the frontend and ticket, updated the test gates, added DOM-stub integration tests, and ran Node, HTTP, and headless Chrome checks. |
 
 Update this file with all actual contributions and AI assistance before final submission.

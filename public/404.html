@@ -9,7 +9,9 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/ticket.css">
+<link rel="stylesheet" href="/assets/recovery.css">
 <script type="module" src="/assets/ticket.js"></script>
+<script type="module" src="/assets/recovery.js"></script>
 <script type="module" src="/assets/receiver.js"></script>
 </head>
 <body>
@@ -53,7 +55,7 @@
   </div>
 </header>
 
-<main id="main" class="wrap layout">
+<main id="main" class="wrap layout" data-shunya-page="not-found">
   <!-- LEFT COLUMN: Incident Report & Lost Destination -->
   <section class="incident" aria-labelledby="heading">
     <div class="incident-badge">
@@ -84,9 +86,7 @@
       <span class="primary-arrow" aria-hidden="true">↗</span>
     </a>
 
-    <div id="suggestion" class="suggestion" hidden>
-      Nearby signal detected on active line. Did you mean <a id="suggestion-link" href="/">Home</a>?
-    </div>
+    <div data-shunya-recovery></div>
 
     <p class="note">
       You are not trapped here. Station Master Devendra Rao’s signal cabin still transmits, guiding lost travelers back home.
@@ -223,8 +223,8 @@
     <!-- Aged Station Master's Telegram -->
     <div id="fragment" class="fragment" hidden>
       <div class="eyebrow red">● TELEGRAM RECOVERED // CABIN SH-404</div>
-      <h3 id="fragment-title"></h3>
-      <p id="fragment-text"></p>
+      <h3 id="fragment-title" lang="en"></h3>
+      <p id="fragment-text" lang="en"></p>
       <div class="fragment-end">
         <span>TRANSMITTED VIA SHUNYA SIGNAL CABIN</span>
         <span>ARCHIVED ✓</span>
