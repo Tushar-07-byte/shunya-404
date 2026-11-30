@@ -2,7 +2,7 @@
 import http from 'node:http';import {readFile,stat} from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import { createReadStream } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
-const root=fileURLToPath(new URL('../public/',import.meta.url));const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.mp4':'video/mp4','.mp3':'audio/mpeg','.png':'image/png','.jpg':'image/jpeg','.ico':'image/x-icon'};
+const root=fileURLToPath(new URL('../public/',import.meta.url));const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.mp4':'video/mp4','.mp3':'audio/mpeg','.m4a':'audio/mp4','.png':'image/png','.jpg':'image/jpeg','.ico':'image/x-icon'};
 const aliases={'/':'/index.html','/about':'/about.html','/about/':'/about.html','/archive':'/archive.html','/archive/':'/archive.html'};
 async function serveMedia(req, res, filename, size) {
   const headers = { 'Content-Type': mime[path.extname(filename)], 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
@@ -47,7 +47,7 @@ http.createServer(async(req,res)=>{
   }
   try {
     const extension = path.extname(filename);
-    if (status === 200 && (extension === '.mp4' || extension === '.mp3')) {
+    if (status === 200 && (extension === '.mp4' || extension === '.mp3' || extension === '.m4a')) {
       await serveMedia(req, res, filename, file.size);
       return;
     }

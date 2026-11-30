@@ -64,7 +64,8 @@ Physical-phone checks, actual screen-reader output and Firefox or Safari verific
 
 ## Manual browser checklist
 
-- Open the homepage in a fresh browser profile. Verify the video loops without visible media controls. If audible autoplay is blocked, verify that the video continues muted and that an intentional click, tap, or eligible key turns on the ambience.
+- Open the homepage in a fresh browser profile. If audible autoplay is blocked, verify that the video loops muted and **Tap to hear the station** appears. Activate it with touch or the keyboard and verify that audio starts, the button disappears, and the particles clear. With reduced motion, activating the button should play audio over the still poster without particles.
+- On About and Archive, verify that **Tap to hear the station** starts the same ambience after activation. On the 404, verify that it starts the existing soundtrack, that entering the CRT room stops the intro track, and that **Mute sound** restores the listening prompt. Check that audio stops when leaving the page.
 - Submit an empty destination, then an external URL. Verify that the terminal explains both errors without navigating. Submit `archive` and `/about` to verify both valid routes.
 - Submit a new missing destination, then enter a different missing pathname directly in the address bar. Use DevTools Network to confirm both document requests return HTTP 404. Check that the cinematic intro opens first.
 - Activate **PRESS ANY KEY**, then the simulated microphone. Verify the three CRTs and the **STATION शून्य — ABANDONED LIVE** heading. Tune for the three clues with audio off. Submit an incorrect code, then the recovered digits in ascending frequency order.

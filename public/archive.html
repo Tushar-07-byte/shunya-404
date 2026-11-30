@@ -11,6 +11,8 @@
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/station-listen.css">
+<script type="module" src="/assets/record-ambience.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +60,12 @@
     <span class="eyebrow"><span class="red">●</span> LOG REGISTER // RECOVERED TRANSMISSIONS</span>
   </div>
 
-  <h1>Lost Station Register<br><em>Transmission Archive.</em></h1>
+  <h1 tabindex="-1">Lost Station Register<br><em>Transmission Archive.</em></h1>
+  <div class="station-listen station-listen--record">
+    <button type="button" class="station-listen__button" data-station-listen hidden>Tap to hear the station</button>
+  </div>
+  <p class="sr-only" role="status" data-audio-feedback></p>
+  <audio data-record-audio data-src="/assets/shunya-ambience.m4a" preload="none" loop></audio>
 
   <p>
     These telegram logs were recorded by the signal cabin prior to the blackout. Missing or broken links lead straight to the telegraph receiver, where carrier frequencies can be intercepted and tuned.

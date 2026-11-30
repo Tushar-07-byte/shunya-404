@@ -11,12 +11,16 @@
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/assets/horror-404.css">
+<link rel="stylesheet" href="/assets/station-listen.css">
 <script type="module" src="/assets/horror-404.js"></script>
 </head>
 <body>
 <nav class="exit-bar" aria-label="Experience controls">
   <a class="leave-station" href="/">Leave Station</a>
-  <button class="utility" id="sound" type="button" aria-pressed="false" hidden>Sound</button>
+  <div class="station-listen" id="room-listen" hidden>
+    <button type="button" class="station-listen__button" data-station-listen hidden>Tap to hear the station</button>
+  </div>
+  <button class="utility" id="sound" type="button" hidden>Mute sound</button>
 </nav>
 <main id="main" data-shunya-page="not-found">
   <section id="intro" aria-labelledby="intro-title">
@@ -33,6 +37,17 @@
 
 <div class="wrap">
   <h1 id="room-title" tabindex="-1"><span class="rec" aria-hidden="true"></span>STATION <span lang="hi">शून्य</span> — ABANDONED LIVE</h1>
+  <dialog class="room-note" id="room-note" aria-labelledby="room-note-title" aria-describedby="room-note-message">
+    <h2 id="room-note-title">Operator’s note</h2>
+    <div id="room-note-message">
+      <p>The dial won’t wake until you touch the silver mic.</p>
+      <p>Three voices hide in the static. The right-hand log keeps a number from each, even in silence.</p>
+      <p>The decoder takes digits. Feed it the lowest frequency first.</p>
+    </div>
+    <form method="dialog">
+      <button class="utility" type="submit" autofocus>Burn after reading</button>
+    </form>
+  </dialog>
   <div class="row" id="tvs">
     <section class="tv"><div class="scr">
       <div class="big">404</div>
@@ -58,6 +73,7 @@
     <rect x="31" y="60" width="8" height="34" fill="#888"/><ellipse cx="35" cy="102" rx="26" ry="6" fill="#444"/></svg>
   </button>
   <div id="step" role="status">Power is on. Something is listening. Click the microphone.</div>
+  <div id="room-listen-slot"></div>
 
   <div class="panel">
     <h2><label for="dial">RADIO TUNER</label></h2>

@@ -27,6 +27,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/cinematic-home.css">
+<link rel="stylesheet" href="/assets/station-listen.css">
 <script type="module" src="/assets/cinematic-home.js"></script>
 </head>
 <body class="cinematic-home">
@@ -68,7 +69,7 @@
 
     <div class="wrap cinematic-hero__stage">
       <div class="cinematic-hero__copy">
-        <h1 id="hero-title"><span lang="hi">शून्य</span> SHUNYA</h1>
+        <h1 id="hero-title" tabindex="-1"><span lang="hi">शून्य</span> SHUNYA</h1>
         <p class="cinematic-hero__tagline">The Station That Never Existed</p>
         <form class="destination-terminal" id="destination-terminal" role="search" aria-label="Destination search" hidden>
           <label for="destination">Where are you headed?</label>
@@ -80,6 +81,9 @@
           </div>
           <p id="destination-error" role="status"></p>
         </form>
+        <div class="station-listen hero-listen">
+          <button type="button" class="station-listen__button" data-station-listen hidden>Tap to hear the station</button>
+        </div>
         <noscript><p>Use the station directory to choose a destination.</p></noscript>
       </div>
 

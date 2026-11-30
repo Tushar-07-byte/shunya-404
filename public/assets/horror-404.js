@@ -1,4 +1,6 @@
 // CRT puzzle, story and effects adapted from Luckey Kumar's 5b03f9d.
+import { dismissListen } from './station-listen.js';
+
 const $ = (id) => document.getElementById(id);
 const words = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE'];
 const random = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -15,6 +17,7 @@ const dial = $('dial');
 const digits = [$('d0'), $('d1'), $('d2')];
 const video = $('intro-video');
 const ambience = $('bg-audio');
+const listen = document.querySelector('[data-station-listen]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const found = new Set();
 const canvas = $('wave').getContext('2d');
@@ -91,9 +94,10 @@ function initAudio() {
 
 function syncAudio() {
   const audible = sound && !document.hidden;
+  let playback;
   if (audible && stage === 'intro') {
     if (!ambience.hasAttribute('src')) ambience.src = ambience.dataset.src;
-    void ambience.play().catch(() => {});
+    playback = ambience.play().then(() => true, () => false);
   } else {
     ambience.pause();
   }
@@ -102,9 +106,10 @@ function syncAudio() {
     master.gain.value = audible && stage !== 'intro' ? 1 : 0;
     noiseGain.gain.value = stage === 'room' ? .05 : 0;
     toneGain.gain.value = stage === 'room' && locked >= 0 ? .05 : 0;
-    if (master.gain.value) void audio.resume().catch(() => {});
+    if (master.gain.value) playback = audio.resume().then(() => audio.state === 'running', () => false);
   }
   if (!audible) window.speechSynthesis?.cancel();
+  return playback;
 }
 
 function blip(frequency, duration = .15, volume = .08) {
@@ -269,20 +274,58 @@ function resetRoom(focus) {
   if (focus) $('mic').focus();
 }
 
+function showOperatorNote() {
+  const note = $('room-note');
+  const key = 'shunya-operator-note-seen';
+  try {
+    if (sessionStorage.getItem(key)) {
+      note.remove();
+      return;
+    }
+  } catch {
+    // The note can still be shown once per page when storage is blocked.
+  }
+  if (!note.showModal) return;
+  note.addEventListener('close', () => {
+    note.remove();
+    $('room-title').focus({ preventScroll: true });
+  }, { once: true });
+  note.showModal();
+  try { sessionStorage.setItem(key, '1'); } catch {}
+}
+
 function enter() {
   if (stage !== 'intro') return;
   $('intro').hidden = true;
+  $('room-listen-slot').append($('room-listen'));
   resetRoom(false);
   syncVideo();
   $('room-title').focus();
+  showOperatorNote();
 }
 
 $('press-key-btn').addEventListener('click', enter);
-$('press-key-btn').hidden = $('sound').hidden = false;
+$('press-key-btn').hidden = $('room-listen').hidden = listen.hidden = false;
+listen.addEventListener('click', async (event) => {
+  if (!event.isTrusted || sound || stage === 'final') return;
+  sound = true;
+  const startingStage = stage;
+  const started = await syncAudio();
+  if (!sound) return;
+  if (!started && startingStage === stage) {
+    sound = false;
+    syncAudio();
+    return;
+  }
+  $('sound').hidden = false;
+  dismissListen(listen, stage === 'room' ? $('mic') : $('sound'));
+});
 $('sound').addEventListener('click', () => {
-  sound = !sound;
-  $('sound').setAttribute('aria-pressed', String(sound));
+  sound = false;
   syncAudio();
+  listen.hidden = stage === 'final';
+  if (!listen.hidden) listen.focus();
+  $('sound').hidden = true;
 });
 $('mic').addEventListener('click', () => {
   clearTimeout(micTimer);
@@ -319,6 +362,7 @@ $('decoder').addEventListener('submit', (event) => {
   const reveal = () => {
     finalDelay = null;
     stage = 'final';
+    listen.hidden = true;
     $('fin').hidden = false;
     $('room').hidden = true;
     $('ft-accessible').textContent = ending;
@@ -349,7 +393,8 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', () => {
   sound = false;
-  $('sound').setAttribute('aria-pressed', 'false');
+  $('sound').hidden = true;
+  listen.hidden = stage === 'final';
   syncAudio();
   video.pause();
 });

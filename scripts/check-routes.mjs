@@ -25,6 +25,9 @@ function checkPage(html, page, path) {
   assert.equal(tags.filter(({ name, attrs }) => name === 'main' && attrs.id === 'main'
     && attrs['data-shunya-page'] === page).length, 1, `${path} SHUNYA shell`);
   assert.ok(tags.some(({ name, attrs }) => name === 'a' && attrs.href === '/'), `${path} static Home link`);
+  const listen = tags.filter(({ name, attrs }) => name === 'button' && Object.hasOwn(attrs, 'data-station-listen'));
+  assert.equal(listen.length, 1, path + ' one tap-to-listen button');
+  assert.ok(Object.hasOwn(listen[0].attrs, 'hidden'), path + ' listen button hidden before JS initializes');
   if (page !== 'not-found') {
     assert.ok(tags.every(({ attrs }) => ![horrorModule, crtModule].includes(attrs.src)
       && ![horrorStylesheet, crtStylesheet].includes(attrs.href)), path + ' isolates 404 assets');
@@ -44,14 +47,16 @@ function checkPage(html, page, path) {
     assert.equal(entries.length, 1, path + ' #' + id);
     return entries[0];
   };
-  for (const id of ['intro', 'room', 'fin', 'press-key-btn', 'url', 'sys', 'wave', 'tx',
+  for (const id of ['intro', 'room', 'room-note-title', 'fin', 'press-key-btn', 'url', 'sys', 'wave', 'tx',
     'log', 'mic', 'dial', 'decoder', 'go', 'd0', 'd1', 'd2', 'reset-puzzle', 'home', 'sound']) once(id);
   assert.equal(byId('replay').length, 0);
+  const note = once('room-note');
+  assert.equal(note.name, 'dialog');
+  assert.ok(!Object.hasOwn(note.attrs, 'open'), path + ' note hidden until the room opens');
   assert.match(html, /STATION <span lang="hi">शून्य<\/span> — ABANDONED LIVE/);
   assert.equal(once('press-key-btn').name, 'button');
   assert.equal(once('press-key-btn').attrs['aria-controls'], 'room');
   assert.equal(once('home').attrs.href, '/');
-  assert.equal(once('sound').attrs['aria-pressed'], 'false');
   for (const id of ['room', 'fin', 'press-key-btn', 'home', 'sound']) {
     assert.ok(Object.hasOwn(once(id).attrs, 'hidden'), path + ' #' + id + ' initially hidden');
   }
@@ -105,6 +110,9 @@ const assets = [
   ...['shunya-logo', 'shunya-banner'].map((name) => [`/assets/${name}.webp`, /^image\/webp\b/i]),
   ['/assets/shunya-social.jpg', /^image\/jpeg\b/i],
   ['/assets/horror-intro.webp', /^image\/webp\b/i],
+  ['/assets/station-listen.css', /^text\/css\b/i],
+  ...['station-listen', 'record-ambience'].map(name => ['/assets/' + name + '.js', /^(?:text|application)\/javascript\b/i]),
+  ['/assets/shunya-ambience.m4a', /^audio\/mp4\b/i],
   [introVideo, /^video\/mp4\b/i],
   [ambience, /^audio\/mpeg\b/i],
 ];
@@ -114,7 +122,7 @@ for (const [path, contentType] of assets) {
   console.log(`PASS 200 ${path}`);
 }
 
-for (const path of [introVideo, ambience, '/assets/shunya-hero.mp4']) {
+for (const path of [introVideo, ambience, '/assets/shunya-hero.mp4', '/assets/shunya-ambience.m4a']) {
   for (const [range, status, length] of [['bytes=0-99', 206, 100], ['bytes=-128', 206, 128],
     ['bytes=999999999-', 416, 0]]) {
     const response = await fetch(new URL(path, base), {

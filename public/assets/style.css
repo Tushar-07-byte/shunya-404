@@ -1416,6 +1416,17 @@ input[type=range]:is(:hover, :active) {
     grid-template-columns: 1fr;
   }
 
+  .home:is([data-shunya-page="about"], [data-shunya-page="archive"]) h1 {
+    font-size: clamp(30px, 8.8vw, 38px);
+    overflow-wrap: anywhere;
+  }
+
+  .home:is([data-shunya-page="about"], [data-shunya-page="archive"]) > p {
+    font-size: 16px;
+  }
+
+  .home-grid a, .home .log { padding: 18px; }
+
   .primary {
     width: 100%;
     justify-content: center;

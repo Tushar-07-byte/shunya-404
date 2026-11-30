@@ -11,6 +11,8 @@
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/station-listen.css">
+<script type="module" src="/assets/record-ambience.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +60,12 @@
     <span class="eyebrow"><span class="red">●</span> HISTORICAL DOSSIER // DECLASSIFIED</span>
   </div>
 
-  <h1>Station Master<br><em>Devendra Rao.</em></h1>
+  <h1 tabindex="-1">Station Master<br><em>Devendra Rao.</em></h1>
+  <div class="station-listen station-listen--record">
+    <button type="button" class="station-listen__button" data-station-listen hidden>Tap to hear the station</button>
+  </div>
+  <p class="sr-only" role="status" data-audio-feedback></p>
+  <audio data-record-audio data-src="/assets/shunya-ambience.m4a" preload="none" loop></audio>
 
   <p>
     <strong>SHUNYA (शून्य)</strong> was once a bustling intermediate junction on an isolated northern line. On the night of the Platform Zero Incident, an unscheduled train entered the yard transmitting an emergency signal from a destination that existed on no official map.
