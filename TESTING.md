@@ -64,7 +64,7 @@ Physical-phone checks, actual screen-reader output and Firefox or Safari verific
 
 ## Manual browser checklist
 
-- Open the homepage in a fresh browser profile. Verify the video loops. If the browser blocks audible autoplay, verify that the video continues muted and that the Atmosphere settings icon can enable sound or pause playback.
+- Open the homepage in a fresh browser profile. Verify the video loops without visible media controls. If audible autoplay is blocked, verify that the video continues muted and that an intentional click, tap, or eligible key turns on the ambience.
 - Submit an empty destination, then an external URL. Verify that the terminal explains both errors without navigating. Submit `archive` and `/about` to verify both valid routes.
 - Submit a new missing destination, then enter a different missing pathname directly in the address bar. Use DevTools Network to confirm both document requests return HTTP 404. Check that the cinematic intro opens first.
 - Activate **PRESS ANY KEY**, then the simulated microphone. Verify the three CRTs and the **STATION शून्य — ABANDONED LIVE** heading. Tune for the three clues with audio off. Submit an incorrect code, then the recovered digits in ascending frequency order.

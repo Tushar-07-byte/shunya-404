@@ -1,4 +1,4 @@
-﻿import { destinationPath } from './destination.js';
+import { destinationPath } from './destination.js';
 
 const terminal = document.querySelector('#destination-terminal');
 const destination = terminal.elements.destination;
@@ -23,33 +23,21 @@ destination.addEventListener('input', () => {
 terminal.hidden = false;
 
 const video = document.querySelector('[data-hero-video]');
-const controls = document.querySelector('[data-video-controls]');
-const play = controls.querySelector('[data-video-play]');
-const sound = controls.querySelector('[data-video-sound]');
-const status = document.querySelector('[data-video-status]');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const reducedData = matchMedia('(prefers-reduced-data: reduce)');
 const connection = navigator.connection;
 const prefersStatic = () => motion.matches || reducedData.matches || connection?.saveData;
-let wantsPlayback = !prefersStatic();
 let failed = false;
 let attempt = 0;
 video.volume = 0.14;
-
-function updateControls() {
-  play.textContent = failed ? 'Video unavailable' : wantsPlayback ? 'Pause background' : 'Play background';
-  play.disabled = failed;
-  sound.textContent = video.muted ? 'Enable sound' : 'Mute sound';
-  sound.disabled = failed || !wantsPlayback;
-}
 
 function pause() {
   attempt++;
   video.pause();
 }
 
-async function resume() {
-  if (document.hidden || !wantsPlayback || failed) return;
+async function play() {
+  if (document.hidden || prefersStatic() || failed) return;
   const current = ++attempt;
   if (!video.hasAttribute('src')) video.src = video.dataset.src;
   try {
@@ -58,68 +46,56 @@ async function resume() {
     if (current !== attempt || error.name === 'AbortError' || failed) return;
     if (error.name === 'NotAllowedError' && !video.muted) {
       video.muted = true;
-      updateControls();
-      await resume();
+      await play();
       return;
     }
-    wantsPlayback = false;
     video.removeAttribute('data-frame-visible');
-    status.textContent = 'Background video paused. Choose Play background in Atmosphere settings to start it.';
-    updateControls();
   }
 }
 
-video.addEventListener('playing', () => {
-  video.setAttribute('data-frame-visible', '');
-  status.textContent = '';
-});
-video.addEventListener('volumechange', updateControls);
+function enableAudio(event) {
+  if (!event.isTrusted || !video.muted || document.hidden || prefersStatic() || failed) return;
+  if (event.type === 'pointerup' && event.pointerType === 'mouse') return;
+  if (event.type === 'keydown') {
+    const eligible = event.key.length === 1 || event.key === 'Enter';
+    if (!eligible || event.repeat || event.altKey || event.ctrlKey || event.metaKey
+      || navigator.userActivation?.isActive === false) return;
+  }
+  video.muted = false;
+  void play();
+}
+
+document.addEventListener('click', enableAudio, true);
+document.addEventListener('pointerup', enableAudio, true);
+document.addEventListener('keydown', enableAudio, true);
+video.addEventListener('playing', () => video.setAttribute('data-frame-visible', ''));
 video.addEventListener('error', () => {
   failed = true;
   video.removeAttribute('data-frame-visible');
-  status.textContent = 'Background video could not load. Showing the station poster.';
-  updateControls();
 });
 
-play.addEventListener('click', () => {
-  wantsPlayback = !wantsPlayback;
-  if (wantsPlayback) void resume();
-  else pause();
-  updateControls();
-});
-sound.addEventListener('click', () => {
-  video.muted = !video.muted;
-  if (!video.muted) void resume();
-  updateControls();
-});
-controls.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !controls.open) return;
-  controls.open = false;
-  controls.querySelector('summary').focus();
-});
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pause();
-  else void resume();
+  else void play();
 });
 window.addEventListener('pagehide', () => {
   video.muted = true;
   pause();
 });
-window.addEventListener('pageshow', (event) => { if (event.persisted) void resume(); });
+window.addEventListener('pageshow', (event) => { if (event.persisted) void play(); });
 
 function honorPreference() {
-  if (!prefersStatic()) return;
-  wantsPlayback = false;
-  video.muted = true;
-  pause();
-  video.removeAttribute('data-frame-visible');
-  updateControls();
+  if (prefersStatic()) {
+    video.muted = true;
+    pause();
+    video.removeAttribute('data-frame-visible');
+  } else {
+    void play();
+  }
 }
 motion.addEventListener('change', honorPreference);
 reducedData.addEventListener('change', honorPreference);
 connection?.addEventListener?.('change', honorPreference);
 
-video.muted = !wantsPlayback;
-updateControls();
-controls.hidden = false;
-void resume();
+video.muted = Boolean(prefersStatic());
+void play();

@@ -31,8 +31,10 @@ function checkPage(html, page, path) {
     if (page === 'home') {
       assert.equal(byId('destination-terminal')[0]?.name, 'form', 'homepage destination terminal');
       assert.equal(byId('destination')[0]?.name, 'input', 'user-supplied destination');
-      assert.ok(tags.some(({ name, attrs }) => name === 'details' && Object.hasOwn(attrs, 'data-video-controls')),
-        'homepage atmosphere disclosure');
+      const heroVideo = tags.find(({ name, attrs }) => name === 'video' && Object.hasOwn(attrs, 'data-hero-video'));
+      assert.ok(heroVideo && Object.hasOwn(heroVideo.attrs, 'loop') && !Object.hasOwn(heroVideo.attrs, 'controls'),
+        'homepage background video loops without native controls');
+      assert.doesNotMatch(html, /data-video-(?:controls|play|sound)|Enable Sound|Pause Background/i);
       assert.ok(!tags.some(({ attrs }) => attrs.href === '/railway/platform/13'), 'no preselected missing destination');
     }
     return;
