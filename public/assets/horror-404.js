@@ -8,8 +8,9 @@ const clueText = [
   (word) => '…the last tape was labelled ' + word + '. He kept it.',
 ];
 const boot = 'signal detected… 3 channels… someone is on the line';
-const greeting = 'Is anyone there? This is Station Seven. I hid three messages in the static. Find them in order as the signal rises. Then say it back to me.';
-const ending = 'Transmission restored.\n\nStation Seven went dark the night the operator called a number nobody owned.\nThat number was yours.\nYou were the last voice he was waiting for.\n\nThank you for answering.';
+const station = 'STATION शून्य';
+const greeting = 'Is anyone there? This is ' + station + '. I hid three messages in the static. Find them in order as the signal rises. Then say it back to me.';
+const ending = 'Transmission restored.\n\n' + station + ' went dark the night the operator called a number nobody owned.\nThat number was yours.\nYou were the last voice he was waiting for.\n\nThank you for answering.';
 const dial = $('dial');
 const digits = [$('d0'), $('d1'), $('d2')];
 const video = $('intro-video');
@@ -122,7 +123,9 @@ function speak(message, pitch = .1, rate = .6) {
   if (!sound || document.hidden || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
   try {
     speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(message);
+    // Keep English dialogue intelligible on voices that cannot switch scripts mid-sentence.
+    const voice = new SpeechSynthesisUtterance(message.replace(station, 'Station Shoonya'));
+    voice.lang = 'en-IN';
     voice.pitch = pitch;
     voice.rate = rate;
     speechSynthesis.speak(voice);
@@ -245,7 +248,7 @@ function resetRoom(focus) {
   micDone = false;
   locked = -1;
   found.clear();
-  $('fin').hidden = $('home').hidden = $('replay').hidden = true;
+  $('fin').hidden = $('home').hidden = true;
   $('ft').textContent = $('ft-accessible').textContent = '';
   $('room').hidden = false;
   $('mic').classList.remove('live');
@@ -303,7 +306,6 @@ $('mic').addEventListener('click', () => {
 });
 dial.addEventListener('input', tune);
 $('reset-puzzle').addEventListener('click', () => resetRoom(true));
-$('replay').addEventListener('click', () => resetRoom(true));
 $('decoder').addEventListener('submit', (event) => {
   event.preventDefault();
   if (found.size !== 3 || finalDelay) return;
@@ -324,7 +326,7 @@ $('decoder').addEventListener('submit', (event) => {
     syncAudio();
     animateWave();
     speak('Thank you for answering.');
-    type($('ft'), ending, 45, () => { $('home').hidden = $('replay').hidden = false; });
+    type($('ft'), ending, 45, () => { $('home').hidden = false; });
   };
   glitch();
   [300, 400, 520, 700].forEach((frequency, i) => setTimeout(() => blip(frequency, .2, .1), i * 160));
@@ -345,6 +347,13 @@ document.addEventListener('visibilitychange', () => {
   syncAudio();
   animateWave();
 });
+window.addEventListener('pagehide', () => {
+  sound = false;
+  $('sound').setAttribute('aria-pressed', 'false');
+  syncAudio();
+  video.pause();
+});
+window.addEventListener('pageshow', (event) => { if (event.persisted) syncVideo(); });
 reduced.addEventListener('change', () => {
   syncVideo();
   animateWave();
@@ -352,6 +361,6 @@ reduced.addEventListener('change', () => {
   clearTimeout(flashTimer);
   clearTimeout(shadowTimer);
   $('flick').style.opacity = $('shadow').style.opacity = '0';
-  if (stage === 'final') type($('ft'), ending, 45, () => { $('home').hidden = $('replay').hidden = false; });
+  if (stage === 'final') type($('ft'), ending, 45, () => { $('home').hidden = false; });
 });
 syncVideo();

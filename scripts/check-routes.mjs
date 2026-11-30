@@ -28,6 +28,13 @@ function checkPage(html, page, path) {
   if (page !== 'not-found') {
     assert.ok(tags.every(({ attrs }) => ![horrorModule, crtModule].includes(attrs.src)
       && ![horrorStylesheet, crtStylesheet].includes(attrs.href)), path + ' isolates 404 assets');
+    if (page === 'home') {
+      assert.equal(byId('destination-terminal')[0]?.name, 'form', 'homepage destination terminal');
+      assert.equal(byId('destination')[0]?.name, 'input', 'user-supplied destination');
+      assert.ok(tags.some(({ name, attrs }) => name === 'details' && Object.hasOwn(attrs, 'data-video-controls')),
+        'homepage atmosphere disclosure');
+      assert.ok(!tags.some(({ attrs }) => attrs.href === '/railway/platform/13'), 'no preselected missing destination');
+    }
     return;
   }
   const once = (id) => {
@@ -36,7 +43,9 @@ function checkPage(html, page, path) {
     return entries[0];
   };
   for (const id of ['intro', 'room', 'fin', 'press-key-btn', 'url', 'sys', 'wave', 'tx',
-    'log', 'mic', 'dial', 'decoder', 'go', 'd0', 'd1', 'd2', 'reset-puzzle', 'replay', 'home', 'sound']) once(id);
+    'log', 'mic', 'dial', 'decoder', 'go', 'd0', 'd1', 'd2', 'reset-puzzle', 'home', 'sound']) once(id);
+  assert.equal(byId('replay').length, 0);
+  assert.match(html, /STATION <span lang="hi">शून्य<\/span> — ABANDONED LIVE/);
   assert.equal(once('press-key-btn').name, 'button');
   assert.equal(once('press-key-btn').attrs['aria-controls'], 'room');
   assert.equal(once('home').attrs.href, '/');
@@ -46,7 +55,8 @@ function checkPage(html, page, path) {
   }
   assert.ok(!Object.hasOwn(once('intro').attrs, 'hidden'));
   const home = tags.find(({ name, attrs }) => name === 'a' && attrs.href === '/' && attrs.id !== 'home');
-  assert.ok(home && !Object.hasOwn(home.attrs, 'hidden'), path + ' static Home escape');
+  assert.ok(home?.attrs.class === 'leave-station' && !Object.hasOwn(home.attrs, 'hidden')
+    && />Leave Station<\/a>/.test(html), path + ' static Leave Station escape');
   const { type, min, max, step } = once('dial').attrs;
   assert.deepEqual({ type, min, max, step }, { type: 'range', min: '87.5', max: '108', step: '0.1' });
   assert.ok(tags.some(({ name, attrs }) => name === 'label' && attrs.for === 'dial'), path + ' labeled tuner');
@@ -85,8 +95,9 @@ for (const path of [
 }
 
 const assets = [
-  ...[...stylesheets, crtStylesheet, horrorStylesheet].map((path) => [path, /^text\/css\b/i]),
-  ...[...modules, crtModule, horrorModule, '/assets/signals.js', '/assets/lore.js'].map((path) => [path, /^(?:text|application)\/javascript\b/i]),
+  ...[...stylesheets, crtStylesheet, horrorStylesheet, '/assets/cinematic-home.css'].map((path) => [path, /^text\/css\b/i]),
+  ...[...modules, crtModule, horrorModule, '/assets/signals.js', '/assets/lore.js', '/assets/cinematic-home.js',
+    '/assets/destination.js'].map((path) => [path, /^(?:text|application)\/javascript\b/i]),
   ['/assets/favicon.ico', /^image\/(?:x-icon|vnd\.microsoft\.icon)\b/i],
   ...['favicon-16', 'favicon-32', 'favicon-48', 'apple-touch-icon'].map((name) => [`/assets/${name}.png`, /^image\/png\b/i]),
   ...['shunya-logo', 'shunya-banner'].map((name) => [`/assets/${name}.webp`, /^image\/webp\b/i]),

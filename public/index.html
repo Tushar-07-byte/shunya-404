@@ -70,17 +70,33 @@
       <div class="cinematic-hero__copy">
         <h1 id="hero-title"><span lang="hi">शून्य</span> SHUNYA</h1>
         <p class="cinematic-hero__tagline">The Station That Never Existed</p>
-        <a class="primary" href="/railway/platform/13">
-          <span>Inspect missing line 13</span>
-          <span class="primary-arrow" aria-hidden="true">↗</span>
-        </a>
+        <form class="destination-terminal" id="destination-terminal" role="search" aria-label="Destination search" hidden>
+          <label for="destination">Where are you headed?</label>
+          <p id="destination-hint">Every destination has a record. Some have been erased.</p>
+          <div class="destination-terminal__entry">
+            <input id="destination" name="destination" type="text" enterkeyhint="go" autocomplete="off"
+              spellcheck="false" placeholder="Enter your destination…" aria-describedby="destination-hint destination-error">
+            <button type="submit">Locate destination <span aria-hidden="true">↗</span></button>
+          </div>
+          <p id="destination-error" role="status"></p>
+        </form>
+        <noscript><p>Use the station directory to choose a destination.</p></noscript>
       </div>
 
-      <div class="cinematic-hero__controls" role="group" aria-label="Background video controls" data-video-controls hidden>
-        <button type="button" data-video-play aria-label="Play background video">Play</button>
-        <button type="button" data-video-sound aria-label="Sound off — turn background sound on" disabled>Sound off</button>
-        <span class="sr-only" role="status" data-video-status></span>
-      </div>
+      <details class="atmosphere" data-video-controls hidden>
+        <summary title="Atmosphere settings">
+          <span class="sr-only">Atmosphere settings</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l2-5 3 10 3-13 2 8h4"/>
+          </svg>
+        </summary>
+        <div class="atmosphere__panel">
+          <button type="button" data-video-sound>Enable sound</button>
+          <button type="button" data-video-play>Pause background</button>
+        </div>
+      </details>
+      <span class="sr-only" role="status" data-video-status></span>
     </div>
   </section>
 

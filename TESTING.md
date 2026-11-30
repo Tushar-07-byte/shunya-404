@@ -58,18 +58,15 @@ The blocking observation covers the captured load window, around 3.2–3.5 secon
 
 ### Protected Preview gate
 
-The existing Preview returned HTTP 302 to Vercel Authentication on `/` and a nested missing route. This local QA revision has not been published. Verify the exact approved commit in the Vercel project Deployments list, open its Preview, and sign in with an authorized account. In Chrome DevTools Network, enable **Disable cache**, reload each route from `scripts/check-routes.mjs`, and verify the document statuses, SHUNYA mounts, and asset content types against the local gate. Run the visitor smoke checks below on that Preview. An authenticated browser session does not grant the unauthenticated Node gate access. Keep Preview protection in place.
+The existing Preview returned HTTP 302 to Vercel Authentication on `/` and a nested missing route. Those earlier QA results apply to the railway receiver build. Verify the exact approved commit in the Vercel project Deployments list, open its Preview, and sign in with an authorized account. In Chrome DevTools Network, enable **Disable cache**, reload each route from `scripts/check-routes.mjs`, and verify the document statuses, SHUNYA mounts, and asset content types against the local gate. Run the visitor smoke checks below on that Preview. An authenticated browser session does not grant the unauthenticated Node gate access. Keep Preview protection in place.
 
 Physical-phone checks, actual screen-reader output and Firefox or Safari verification remain pending. Firefox was unavailable in the audit environment.
 
 ## Manual browser checklist
 
-- [ ] Open `http://127.0.0.1:4173/railway/platform/13` in a fresh tab. Use **Return to Main Station** immediately. Verify that `/` loads even without browser history. Repeat with JavaScript disabled.
-- [ ] In DevTools Network, reload `/railway/platform/13` and `/missing/deep/nested/path`. Confirm both document requests are HTTP 404. Verify that `/`, `/about`, and `/archive` are HTTP 200 and the required assets load.
-- [ ] Visit `/abotu` and `/archiv`. Confirm each has one enquiry board with the correct internal link. For `/random-station-804`, confirm there is no unrelated suggestion and Home remains available.
-- [ ] Use only the keyboard on `/railway/platform/13`. Check the skip link, visible focus and tab order. Open **Inspect telegraph register**, tune to **40.5 MHz**, and verify **The Address Column** appears. Listen for one recovery announcement with a screen reader. Reset and relock to verify the same transmission appears again.
-- [ ] While tuning and again after locking, use Tab, Enter and Space to switch between EN and हिंदी. Check the selected button and language pronunciation with a screen reader. Keep the hint and ticket open and verify that the frequency, transmission, ticket ID, and recovery links survive both switches. Reload to check the saved preference.
-- [ ] Reveal the ticket using the keyboard. Check the filename and open the downloaded PNG. Verify the ticket ID, missing destination, station branding, and VOID stamp. Reload the URL and confirm the ID stays the same.
-- [ ] Find the brass `0` marked **Station register / carbon copy** beneath the ticket. Open and close **Unlisted folio** using the keyboard and touch. Switch languages with the entry open and check that regular lore, the ticket, and the route home remain available.
-- [ ] Check at 360px and 390px and on a physical phone. Verify that the Home link is easy to reach, text and controls stay in view, touch tuning works, and reduced motion stops decorative animation.
-- [ ] Open `/about/%3Cimg%3E` and a long missing pathname. Verify that the address is visible as text, enquiry offers no misleading link, and the page stays usable without horizontal clipping.
+- Open the homepage in a fresh browser profile. Verify the video loops. If the browser blocks audible autoplay, verify that the video continues muted and that the Atmosphere settings icon can enable sound or pause playback.
+- Submit an empty destination, then an external URL. Verify that the terminal explains both errors without navigating. Submit `archive` and `/about` to verify both valid routes.
+- Submit a new missing destination, then enter a different missing pathname directly in the address bar. Use DevTools Network to confirm both document requests return HTTP 404. Check that the cinematic intro opens first.
+- Activate **PRESS ANY KEY**, then the simulated microphone. Verify the three CRTs and the **STATION शून्य — ABANDONED LIVE** heading. Tune for the three clues with audio off. Submit an incorrect code, then the recovered digits in ascending frequency order.
+- Watch the ending complete. Verify **RETURN TO THE LIVING WORLD** appears and opens the unchanged dashboard. Verify **Leave Station** works earlier in the flow and with JavaScript disabled.
+- Repeat at 360px and with reduced motion. Verify there is no horizontal scrolling or audio carried from one page into the next.

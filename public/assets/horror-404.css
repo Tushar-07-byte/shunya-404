@@ -102,7 +102,18 @@ button.act:disabled{background:#3a2a2d;color:#7a6a6d;cursor:not-allowed}
 /* The original CRT and intro styles are loaded only by the 404 document. */
 [hidden] { display: none !important; }
 #intro { min-height: 100svh; background: #000; }
-.exit-bar { position: fixed; z-index: 40; top: 12px; right: 12px; display: flex; gap: 8px; }
+.exit-bar { position: fixed; z-index: 40; top: 12px; right: 12px; display: flex; gap: 10px; }
+.leave-station {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
+  border-radius: 4px; background: #080607d9; color: #ddc6c8;
+  font: 12px/1.3 "Courier New", monospace; text-underline-offset: 3px;
+}
+.leave-station:hover { color: #fff; }
+#room-title [lang="hi"] {
+  font: inherit;
+  font-family: "Nirmala UI", Mangal, "Noto Sans Devanagari", system-ui, sans-serif;
+  letter-spacing: normal;
+}
 .utility {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
   border: 1px solid #90757a; border-radius: 4px; background: #130e10; color: #f1e1e3;
