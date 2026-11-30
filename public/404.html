@@ -1,39 +1,103 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151714"><meta name="robots" content="noindex"><title>404 — DEAD AIR / Bureau of Lost Addresses</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><script type="module" src="/assets/receiver.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>404 · SHUNYA | The Last Transmission</title>
+<link rel="icon" href="/assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/horror-404.css">
+<link rel="stylesheet" href="/assets/station-listen.css">
+<script type="module" src="/assets/horror-404.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead wrap"><a class="brand" href="/"><span class="brandmark" aria-hidden="true">◉</span><span>DEAD AIR<small>BUREAU OF LOST ADDRESSES</small></span></a><span class="status"><span class="dot" aria-hidden="true"></span> STATION OFF AIR</span></header>
-<main id="main" class="wrap layout">
-<section class="incident" aria-labelledby="heading">
-<div class="eyebrow"><span class="red">●</span> INCIDENT REPORT <span id="incident-id">/ 00404</span></div>
-<div class="error-number" aria-hidden="true">404<span>.</span></div>
-<h1 id="heading"><span class="sr-only">404: </span>This address<br>went <em>silent.</em></h1>
-<p class="intro">The page you requested could not be found. But something is still transmitting.</p>
-<div class="address"><span class="eyebrow">LAST KNOWN ADDRESS</span><code id="lost-path">Unknown address</code></div>
-<a class="primary" href="/">Return to homepage <span aria-hidden="true">↗</span></a>
-<div id="suggestion" class="suggestion" hidden>Nearby signal detected. Did you mean <a id="suggestion-link" href="/">Home</a>?</div>
-<p class="note">You can leave at any time. Recovering the signal is optional.</p>
-<noscript><p class="note">The receiver needs JavaScript. The homepage link works without it.</p></noscript>
-</section>
-<section class="receiver" aria-labelledby="receiver-title">
-<div class="receiver-top"><div><span class="eyebrow">FIELD EQUIPMENT / 07</span><h2 id="receiver-title">Signal receiver</h2></div><span class="serial">RX–404<br>1999 / MK I</span></div>
-<div class="instrument">
-<div class="screen"><div class="screen-top"><span>OSC / CH. 01</span><span id="signal-state">SEARCHING</span></div>
-<svg viewBox="0 0 360 100" class="wave" aria-hidden="true"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#273c30" stroke-width="0.8"/></pattern></defs><rect width="360" height="100" fill="url(#grid)"/><path d="M0 50H360" stroke="#41624a" stroke-dasharray="3 5"/><polyline id="wave-line" points="0,50 360,50" fill="none" stroke="#d98776" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>
-<div class="readout"><output id="frequency" for="tuner" aria-live="off">30.0</output><span>MHz</span></div><div class="screen-bottom"><span>SIGNAL STRENGTH</span><span id="strength-text">0%</span></div><div class="meter" aria-hidden="true"><span id="meter-fill"></span></div></div>
-<div id="controls" hidden>
-<div class="dial-row"><button id="minus" class="step" type="button" aria-label="Decrease frequency by 0.1 megahertz">−</button><div class="dial" aria-hidden="true"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="79" fill="none" stroke="#55594e" stroke-dasharray="1 7" stroke-width="9"/><path d="M90 7v12M173 90h-12M90 173v-12M7 90h12" stroke="#a7a58e" stroke-width="2"/><circle cx="90" cy="90" r="59" fill="#20231e" stroke="#66695d" stroke-width="2"/><circle cx="90" cy="90" r="50" fill="#30342c" stroke="#171a16" stroke-width="3"/><g id="needle" transform="rotate(-130 90 90)"><path d="M90 43V64" stroke="#e7dfcc" stroke-width="4" stroke-linecap="round"/></g><circle cx="90" cy="90" r="7" fill="#bdb9a5"/></svg></div><button id="plus" class="step" type="button" aria-label="Increase frequency by 0.1 megahertz">+</button></div>
-<label class="tune-label" for="tuner">Tune frequency <span>30–50 MHz</span></label><input type="range" id="tuner" min="300" max="500" step="1" value="300" aria-valuetext="30.0 megahertz"><div class="scale" aria-hidden="true"><span>30</span><span>35</span><span>40</span><span>45</span><span>50</span></div>
-<div class="tools"><button type="button" id="hint" aria-expanded="false" aria-controls="clue">Inspect worn label <span aria-hidden="true">↘</span></button><button type="button" id="reset">Reset receiver</button></div><p id="clue" class="clue" hidden></p><p id="feedback" class="feedback">Move the tuner to locate the lost broadcast.</p>
+<nav class="exit-bar" aria-label="Experience controls">
+  <a class="leave-station" href="/">Leave Station</a>
+  <div class="station-listen" id="room-listen" hidden>
+    <button type="button" class="station-listen__button" data-station-listen hidden>Tap to hear the station</button>
+  </div>
+  <button class="utility" id="sound" type="button" hidden>Mute sound</button>
+</nav>
+<main id="main" data-shunya-page="not-found">
+  <section id="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title" class="visually-hidden">404 · Page not found</h1>
+    <video id="intro-video" muted loop playsinline preload="none" aria-hidden="true"
+      poster="/assets/horror-intro.webp" data-src="/assets/Video%20Project%20(1).mp4"></video>
+    <button type="button" class="pixel-btn" id="press-key-btn" aria-controls="room" hidden>PRESS ANY KEY</button>
+    <audio id="bg-audio" data-src="/assets/bg-sound.mp3" loop preload="none"></audio>
+    <noscript><p class="intro-note">Page not found. JavaScript is needed to enter the optional control room.</p></noscript>
+  </section>
+
+  <section id="room" aria-labelledby="room-title" hidden>
+<div id="vig" aria-hidden="true"></div><div id="flick" aria-hidden="true"></div>
+
+<div class="wrap">
+  <h1 id="room-title" tabindex="-1"><span class="rec" aria-hidden="true"></span>STATION <span lang="hi">शून्य</span> — ABANDONED LIVE</h1>
+  <dialog class="room-note" id="room-note" aria-labelledby="room-note-title" aria-describedby="room-note-message">
+    <h2 id="room-note-title">Operator’s note</h2>
+    <div id="room-note-message">
+      <p>The dial won’t wake until you touch the silver mic.</p>
+      <p>Three voices hide in the static. The right-hand log keeps a number from each, even in silence.</p>
+      <p>The decoder takes digits. Feed it the lowest frequency first.</p>
+    </div>
+    <form method="dialog">
+      <button class="utility" type="submit" autofocus>Burn after reading</button>
+    </form>
+  </dialog>
+  <div class="row" id="tvs">
+    <section class="tv"><div class="scr">
+      <div class="big">404</div>
+      <div style="text-align:center;margin-bottom:8px">Page not found</div>
+      <div class="sm">REQ: <bdi id="url" dir="ltr" tabindex="0"></bdi></div>
+      <div class="sm" id="sys">SYS: NO CARRIER</div>
+    </div><div class="lbl">MONITOR 1 · SYSTEM</div></section>
+
+    <section class="tv"><div class="scr">
+      <div id="tx">&gt; waiting for transmission…</div>
+      <canvas aria-hidden="true" id="wave" width="320" height="90"></canvas>
+    </div><div class="lbl">MONITOR 2 · SIGNAL</div></section>
+
+    <section class="tv"><div class="scr">
+      <div style="font-size:10px;letter-spacing:.3em;margin-bottom:8px;color:#ff8a9d">OPERATOR LOG</div>
+      <div id="log"></div><div id="shadow"></div>
+    </div><div class="lbl">MONITOR 3 · ARCHIVE</div></section>
+  </div>
+  <div class="desk"></div>
+  <button class="mic" type="button" id="mic" aria-label="Activate simulated microphone" aria-controls="dial" aria-pressed="false">
+    <svg aria-hidden="true" viewBox="0 0 70 110" width="70"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#555"/><stop offset=".5" stop-color="#ddd"/><stop offset="1" stop-color="#444"/></linearGradient></defs>
+    <rect x="18" y="4" width="34" height="56" rx="17" fill="url(#g)"/><g stroke="#222" stroke-width="1.5"><path d="M18 20h34M18 30h34M18 40h34"/></g>
+    <rect x="31" y="60" width="8" height="34" fill="#888"/><ellipse cx="35" cy="102" rx="26" ry="6" fill="#444"/></svg>
+  </button>
+  <div id="step" role="status">Power is on. Something is listening. Click the microphone.</div>
+  <div id="room-listen-slot"></div>
+
+  <div class="panel">
+    <h2><label for="dial">RADIO TUNER</label></h2>
+    <div class="tune"><div id="freq">88.0</div><input type="range" id="dial" min="87.5" max="108" step="0.1" value="88" aria-describedby="th" disabled></div>
+    <p class="hint" id="th">Dial locked. The microphone must wake first.</p>
+  </div>
+  <form class="panel" id="decoder" aria-labelledby="decoder-title">
+    <h2 id="decoder-title">SECRET SIGNAL DECODER</h2>
+    <div class="dec"><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 1" id="d0" disabled><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 2" id="d1" disabled><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 3" id="d2" disabled>
+    <button type="submit" class="act" id="go" disabled>DECODE</button></div>
+    <p class="hint" id="dh" role="status">Three clues required. 0 / 3 recovered.</p>
+    <button class="utility" id="reset-puzzle" type="button">Reset puzzle</button>
+  </form>
 </div>
-</div>
-<div id="fragment" class="fragment" hidden><div class="eyebrow red">● TRANSMISSION RECOVERED</div><h3 id="fragment-title"></h3><p id="fragment-text"></p><div class="fragment-end">END OF TRANSMISSION <span>✓</span></div></div><p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
-<div class="receiver-bottom"><span>NO AUDIO OUTPUT / SILENT MODE</span><span>◆ 07</span></div>
-</section>
+  </section>
+
+  <section id="fin" aria-labelledby="fin-title" hidden>
+    <div id="fin-content">
+      <h2 id="fin-title" class="visually-hidden" tabindex="-1">Transmission restored</h2>
+      <p id="ft" aria-hidden="true"></p>
+      <p id="ft-accessible" class="visually-hidden"></p>
+      <a href="/" id="home" hidden>RETURN TO THE LIVING WORLD</a>
+    </div>
+  </section>
 </main>
-<footer class="wrap footer"><span>© BUREAU OF LOST ADDRESSES <span class="red">//</span> FICTIONAL NETWORK</span><nav aria-label="Footer"><a href="/archive">Archive</a><a href="/about">About the station</a></nav></footer>
-</body></html>
+</body>
+</html>

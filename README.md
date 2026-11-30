@@ -1,8 +1,10 @@
-# DEAD AIR — Bureau of Lost Addresses
+![SHUNYA railway crest above a deserted platform, with a crimson signal and the tagline The Station That Never Existed](public/assets/shunya-banner.webp)
 
-> Every lost page leaves a signal.
+# SHUNYA (शून्य) — The Station That Never Existed
 
-A fictional analog-horror error page for the haX.baby 404 Hackathon (Haunted / The Last Transmission). The experience turns arbitrary missing paths into stable radio frequencies and lets visitors recover a short fictional broadcast. A regular link home is always available, even without JavaScript.
+[Visit the station](https://shunya-404.vercel.app/)
+
+A fictional Indian railway station for the haX.baby 404 Hackathon (Haunted / The Last Transmission). Missing paths become stable railway signals that visitors can tune to recover a station master’s transmission. A regular link home is always available, even without JavaScript.
 
 ## Run locally
 

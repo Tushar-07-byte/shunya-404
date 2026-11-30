@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151714"><title>Archive — DEAD AIR</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead wrap"><a class="brand" href="/"><span class="brandmark" aria-hidden="true">◉</span><span>DEAD AIR<small>BUREAU OF LOST ADDRESSES</small></span></a><span class="status"><span class="dot" aria-hidden="true"></span> STATION OFF AIR</span></header><main id="main" class="wrap home"><div class="eyebrow red">● ARCHIVE / PUBLIC RECORDS</div><h1>Transmission archive.</h1><p>These records are still accessible. The missing entries lead to the receiver, where their final fragments may be recovered.</p><div class="log"><h2>Record 01 — Sector 13</h2><p>Archive entry missing. Carrier signal detected.</p><a href="/archive/sector-13">Investigate missing record ↗</a></div><div class="log"><h2>Record 02 — Relay 06</h2><p>Relay went silent. Last address unresolved.</p><a href="/relay/06/final">Investigate missing relay ↗</a></div><a class="primary" href="/">Return to homepage ↗</a></main><footer class="wrap footer"><span>© BUREAU OF LOST ADDRESSES // FICTIONAL NETWORK</span><nav aria-label="Footer"><a href="/">Home</a><a href="/archive">Archive</a><a href="/about">About the station</a></nav></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101310">
+<title>Telegraph Archive — SHUNYA</title>
+<link rel="icon" href="/assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/station-listen.css">
+<script type="module" src="/assets/record-ambience.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="station-nameboard" href="/">
+      <span class="nameboard-bolt tl" aria-hidden="true"></span>
+      <span class="nameboard-bolt tr" aria-hidden="true"></span>
+      <span class="nameboard-bolt bl" aria-hidden="true"></span>
+      <span class="nameboard-bolt br" aria-hidden="true"></span>
+      <div class="nameboard-insignia" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="13" stroke="#a68b58" stroke-width="2"/>
+          <line x1="16" y1="3" x2="16" y2="29" stroke="#a68b58" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <circle cx="16" cy="16" r="4" fill="#c34c43"/>
+        </svg>
+      </div>
+      <div class="nameboard-text">
+        <span class="nameboard-hindi" lang="hi">शून्य</span>
+        <span class="nameboard-english">SHUNYA</span>
+        <span class="nameboard-code">STATION CODE: SH-404</span>
+        <span class="sr-only">Return to Main Station</span>
+      </div>
+    </a>
+
+    <div class="status-cluster">
+      <div class="station-clock" title="Platform Zero Incident">
+        <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>TIME: 04:04 AM [FROZEN]</span>
+      </div>
+      <span class="status">
+        <span class="dot" aria-hidden="true"></span>
+        STATUS: CABIN ACTIVE
+      </span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap home" data-shunya-page="archive">
+  <div class="incident-badge">
+    <span class="eyebrow"><span class="red">●</span> LOG REGISTER // RECOVERED TRANSMISSIONS</span>
+  </div>
+
+  <h1 tabindex="-1">Lost Station Register<br><em>Transmission Archive.</em></h1>
+  <div class="station-listen station-listen--record">
+    <button type="button" class="station-listen__button" data-station-listen hidden>Tap to hear the station</button>
+  </div>
+  <p class="sr-only" role="status" data-audio-feedback></p>
+  <audio data-record-audio data-src="/assets/shunya-ambience.m4a" preload="none" loop></audio>
+
+  <p>
+    These telegram logs were recorded by the signal cabin prior to the blackout. Missing or broken links lead straight to the telegraph receiver, where carrier frequencies can be intercepted and tuned.
+  </p>
+
+  <div class="log">
+    <span class="log-tag">RECORD 01 // LINE BLACKOUT</span>
+    <h2>Sector 13 Junction</h2>
+    <p>The switches locked in position at 04:04 AM. The carrier tone continues humming across the line.</p>
+    <a href="/archive/sector-13">Inspect missing sector line <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <div class="log">
+    <span class="log-tag">RECORD 02 // GHOST RELAY</span>
+    <h2>Relay Cabin 06</h2>
+    <p>Last transmission reported an unscheduled train running backward through the fog. Final address unresolved.</p>
+    <a href="/relay/06/final">Inspect silent relay <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <div style="margin-top: 32px;">
+    <a class="primary" href="/">
+      <span>RETURN TO STATION PLATFORM</span>
+      <span class="primary-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <div class="footer-disclaimer">
+    <span>SHUNYA — SH-404 <span class="red">//</span> A fictional railway station that never existed. Your destination is lost. Your way home isn't.</span>
+  </div>
+  <nav aria-label="Footer">
+    <a href="/">Platform</a>
+    <a href="/archive">Station Archive</a>
+    <a href="/about">Station Master</a>
+  </nav>
+</footer>
+</body>
+</html>

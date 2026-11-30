@@ -1,1 +1,134 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151714"><title>Home — DEAD AIR</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead wrap"><a class="brand" href="/"><span class="brandmark" aria-hidden="true">◉</span><span>DEAD AIR<small>BUREAU OF LOST ADDRESSES</small></span></a><span class="status"><span class="dot" aria-hidden="true"></span> STATION OFF AIR</span></header><main id="main" class="wrap home"><div class="eyebrow red">● EMERGENCY NETWORK / 1999</div><h1>Every lost page<br>leaves a signal.</h1><p>Welcome to the Bureau of Lost Addresses. We collect the final transmissions of webpages that no longer exist. This fictional station is a safe place to return to when a link goes nowhere.</p><a class="primary" href="/archive/sector-13">Investigate a lost address ↗</a><div class="home-grid"><a href="/archive">01 / Transmission archive</a><a href="/about">02 / About the station</a></div></main><footer class="wrap footer"><span>© BUREAU OF LOST ADDRESSES // FICTIONAL NETWORK</span><nav aria-label="Footer"><a href="/">Home</a><a href="/archive">Archive</a><a href="/about">About the station</a></nav></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101310">
+<title>SHUNYA — शून्य | The Station That Never Existed</title>
+<meta name="description" content="A fictional Indian railway station erased from the records. Follow a missing route, tune the receiver, and recover the station master?s last transmission.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SHUNYA — शून्य | The Station That Never Existed">
+<meta property="og:description" content="A fictional Indian railway station erased from the records. Follow a missing route, tune the receiver, and recover the station master?s last transmission.">
+<meta property="og:url" content="https://shunya-404.vercel.app/">
+<meta property="og:image" content="https://shunya-404.vercel.app/assets/shunya-social.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The SHUNYA railway crest above an abandoned platform with a red signal and the tagline The Station That Never Existed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SHUNYA — शून्य | The Station That Never Existed">
+<meta name="twitter:description" content="A fictional Indian railway station erased from the records. Follow a missing route, tune the receiver, and recover the station master?s last transmission.">
+<meta name="twitter:image" content="https://shunya-404.vercel.app/assets/shunya-social.jpg">
+<meta name="twitter:image:alt" content="The SHUNYA railway crest above an abandoned platform with a red signal and the tagline The Station That Never Existed.">
+<link rel="icon" href="/assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/cinematic-home.css">
+<link rel="stylesheet" href="/assets/station-listen.css">
+<script type="module" src="/assets/cinematic-home.js"></script>
+</head>
+<body class="cinematic-home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead cinematic-header">
+  <div class="wrap masthead-inner">
+    <a class="cinematic-brand" href="/" aria-label="SHUNYA home">
+      <img src="/assets/shunya-logo.webp" width="255" height="250" alt="">
+    </a>
+
+    <nav class="cinematic-nav" aria-label="Station directory">
+      <a href="/archive">Archive</a>
+      <a href="/about">Station Master</a>
+    </nav>
+
+    <div class="status-cluster">
+      <div class="station-clock" title="Platform Zero Incident">
+        <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>TIME: 04:04 AM [FROZEN]</span>
+      </div>
+      <span class="status">
+        <span class="dot" aria-hidden="true"></span>
+        STATUS: CABIN ACTIVE
+      </span>
+    </div>
+  </div>
+</header>
+
+<main id="main" data-shunya-page="home">
+  <section class="cinematic-hero" aria-labelledby="hero-title">
+    <div class="cinematic-hero__media" aria-hidden="true">
+      <img src="/assets/shunya-hero.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <video data-hero-video data-src="/assets/shunya-hero.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+    </div>
+
+    <div class="wrap cinematic-hero__stage">
+      <div class="cinematic-hero__copy">
+        <h1 id="hero-title" tabindex="-1"><span lang="hi">शून्य</span> SHUNYA</h1>
+        <p class="cinematic-hero__tagline">The Station That Never Existed</p>
+        <form class="destination-terminal" id="destination-terminal" role="search" aria-label="Destination search" hidden>
+          <label for="destination">Where are you headed?</label>
+          <p id="destination-hint">Every destination has a record. Some have been erased.</p>
+          <div class="destination-terminal__entry">
+            <input id="destination" name="destination" type="text" enterkeyhint="go" autocomplete="off"
+              spellcheck="false" placeholder="Enter your destination…" aria-describedby="destination-hint destination-error">
+            <button type="submit">Locate destination <span aria-hidden="true">↗</span></button>
+          </div>
+          <p id="destination-error" role="status"></p>
+        </form>
+        <div class="station-listen hero-listen">
+          <button type="button" class="station-listen__button" data-station-listen hidden>Tap to hear the station</button>
+        </div>
+        <noscript><p>Use the station directory to choose a destination.</p></noscript>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="wrap home cinematic-register" aria-labelledby="register-title">
+  <div class="incident-badge">
+    <span class="eyebrow"><span class="red">●</span> THE PLATFORM ZERO INCIDENT // 04:04 AM</span>
+  </div>
+
+  <h2 id="register-title">Every lost page arrives at <em>Platform Zero.</em></h2>
+
+  <p>
+    Welcome to <strong>SHUNYA (शून्य)</strong> — an Indian railway station that was erased from official timetables after receiving an impossible transmission. Every broken web address that wanders off the map ends up here, logged in Station Master Devendra Rao’s lost passenger register.
+  </p>
+
+  <p>
+    Your destination is lost. Your way home isn't.
+  </p>
+
+  <div class="home-grid">
+    <a href="/archive">
+      <span class="grid-tag">LOG REGISTER 01</span>
+      <span class="grid-title">Telegraph Archive</span>
+      <p>Browse recovered transmissions from missing stations and silent lines.</p>
+    </a>
+    <a href="/about">
+      <span class="grid-tag">HISTORICAL RECORD 02</span>
+      <span class="grid-title">Station Master Devendra Rao</span>
+      <p>Read the official and unofficial account of the night SHUNYA stopped existing.</p>
+    </a>
+  </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <div class="footer-disclaimer">
+    <span>SHUNYA — SH-404 <span class="red">//</span> A fictional railway station that never existed. Your destination is lost. Your way home isn't.</span>
+  </div>
+  <nav aria-label="Footer">
+    <a href="/">Platform</a>
+    <a href="/archive">Station Archive</a>
+    <a href="/about">Station Master</a>
+  </nav>
+</footer>
+</body>
+</html>

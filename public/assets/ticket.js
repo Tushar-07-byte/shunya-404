@@ -1,3 +1,5 @@
+import { language } from './language.js';
+
 const status = 'DESTINATION NOT FOUND';
 const englishBrand = 'SHUNYA RAIL';
 const hindiBrand = 'शून्य रेल';
@@ -51,6 +53,12 @@ function element(tag, suffix, content) {
   return node;
 }
 
+function translateElement(node, key) {
+  node.setAttribute('data-i18n', key);
+  language.apply(node);
+  return node;
+}
+
 function ticketFields(ticket) {
   return [
     ['Train no.', ticket.train],
@@ -83,6 +91,7 @@ function drawBarcode(context, id, x, y, width, height) {
 
 function createPaper(ticket) {
   const paper = element('section', 'paper');
+  paper.lang = 'en';
   paper.setAttribute('aria-labelledby', 'shunya-ticket-heading');
 
   const header = element('header', 'header');
@@ -94,7 +103,7 @@ function createPaper(ticket) {
   stamp.append(element('strong', 'void', 'VOID'), element('span', 'verdict', ticket.status));
   header.append(brand, stamp);
 
-  const heading = element('h2', 'heading', ticketTitle);
+  const heading = translateElement(element('h2', 'heading'), 'lostPassengerTicket');
   heading.id = 'shunya-ticket-heading';
   const details = element('dl', 'details');
   const pathname = element('bdi', 'path', ticket.destination);
@@ -268,9 +277,10 @@ async function downloadPng(ticket) {
 
 async function mountTicket(mount) {
   const actions = element('div', 'actions');
-  const home = element('a', 'home', 'Return Home');
+  const home = translateElement(element('a', 'home'), 'returnHome');
   home.href = '/';
   const feedback = element('p', 'feedback');
+  feedback.lang = 'en';
   feedback.setAttribute('role', 'status');
   actions.append(home);
   mount.append(actions, feedback);
@@ -288,7 +298,7 @@ async function mountTicket(mount) {
     return;
   }
 
-  const toggle = element('button', 'toggle', 'Reveal lost passenger ticket');
+  const toggle = translateElement(element('button', 'toggle'), 'showTicket');
   toggle.type = 'button';
   toggle.setAttribute('aria-controls', 'shunya-ticket-panel');
   toggle.setAttribute('aria-expanded', 'false');
@@ -296,7 +306,7 @@ async function mountTicket(mount) {
   panel.id = 'shunya-ticket-panel';
   panel.hidden = true;
 
-  const download = element('button', 'download', 'Download ticket as PNG');
+  const download = translateElement(element('button', 'download'), 'downloadTicket');
   download.type = 'button';
   download.addEventListener('click', async () => {
     if (download.getAttribute('aria-disabled') === 'true') return;
@@ -315,7 +325,7 @@ async function mountTicket(mount) {
     const expanded = panel.hidden;
     panel.hidden = !expanded;
     toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? 'Hide lost passenger ticket' : 'Reveal lost passenger ticket';
+    translateElement(toggle, expanded ? 'hideTicket' : 'showTicket');
     if (!expanded) feedback.textContent = '';
   });
 
