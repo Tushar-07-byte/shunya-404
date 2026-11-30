@@ -1,0 +1,127 @@
+.crt-room {
+  --crt-mint: #a8ded3;
+  --crt-paper: #e5d8bd;
+  --crt-dim: #b6aba0;
+  --crt-brass: #c4a064;
+  --crt-edge: #5e4841;
+  margin-block-start: clamp(18px, 4vw, 54px);
+  padding: clamp(12px, 3vw, 32px);
+  color: var(--crt-paper);
+  background: #11100f;
+  border: 1px solid var(--crt-edge);
+  box-shadow: 0 20px 48px #0008;
+  font: 0.9rem/1.5 var(--font-mono);
+}
+
+.crt-room__header, .crt-room__desk, .crt-room__actions, .crt-room__code {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.crt-room__header { justify-content: space-between; margin-block-end: 20px; }
+.crt-room__header .primary { margin: 0; }
+.crt-room p { margin: 0; }
+.crt-room__label { color: var(--crt-brass); font-size: 0.72rem; letter-spacing: 0.12em; }
+.crt-room h1 {
+  margin: 4px 0 0;
+  font: normal clamp(1.8rem, 4vw, 3.65rem)/1.05 var(--font-serif);
+}
+
+.crt-room__screens, .crt-room__instruments {
+  display: grid;
+  gap: 12px;
+}
+
+.crt-room__screens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.crt-room__instruments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.crt-room__monitor {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--crt-edge);
+  border-radius: 12px;
+  background: #231d1b;
+}
+
+.crt-room__monitor h2 {
+  margin: 0 0 7px;
+  color: var(--crt-dim);
+  font: inherit;
+  font-size: 0.74rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.crt-room__glass {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 18px / 13px;
+  color: var(--crt-mint);
+  background: repeating-linear-gradient(#0003 0 1px, transparent 1px 4px), #0c1d1a;
+  box-shadow: inset 0 0 14px #000a;
+}
+
+.crt-room__error {
+  color: #ff9b9b;
+  font: 700 clamp(2rem, 4vw, 3.5rem)/1 var(--font-mono);
+  text-shadow: 0 0 14px #8b1515;
+}
+
+#crt-path { display: block; margin-top: 6px; overflow-wrap: anywhere; unicode-bidi: isolate; }
+.crt-room__wave { display: block; width: 100%; height: 44px; margin-block-start: 7px; }
+.crt-room__log { margin: 0 0 4px; padding-inline-start: 1.5em; }
+#crt-order, #crt-decoder-help, #crt-status { color: var(--crt-dim); }
+.crt-room__desk { margin-block: 16px; padding-block: 10px; border-block: 1px solid var(--crt-edge); }
+#crt-status { flex: 1 1 220px; }
+.crt-room button, #crt-code {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--crt-brass);
+  border-radius: 3px;
+  background: #211a15;
+  color: var(--crt-paper);
+  font: inherit;
+}
+
+.crt-room button:enabled { cursor: pointer; }
+.crt-room button:disabled { opacity: .58; }
+.crt-room button:hover:enabled { background: #392820; }
+.crt-room button[aria-pressed="true"], #crt-mic.crt-room__mic-live { background: #592122; color: #ffdbd3; }
+#crt-mic { display: inline-flex; align-items: center; gap: 8px; }
+#crt-mic svg { flex: none; }
+.crt-room :is(button, input, a, summary):focus-visible,
+#crt-final-title:focus { outline: 2px solid #f9d791; outline-offset: 3px; }
+.crt-room__panel, .crt-room__result {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--crt-edge);
+  background: #191513;
+}
+
+.crt-room__panel label { color: var(--crt-brass); }
+.crt-room__code { margin-block: 8px; }
+#crt-dial { display: block; width: 100%; min-height: 44px; accent-color: #ea8f82; }
+#crt-frequency { float: inline-end; color: var(--crt-mint); }
+#crt-strength { vertical-align: middle; width: min(34%, 128px); }
+.crt-room summary { padding-block: 6px; cursor: pointer; }
+.crt-room__result { margin-block-start: 12px; border-inline-start: 3px solid #d96969; }
+.crt-room__result h2 { margin: 2px 0 8px; color: var(--crt-paper); }
+.crt-room + .layout { margin-inline: auto; }
+
+.incident #heading {
+  margin: 0 0 12px;
+  color: var(--bone-white);
+  font: normal clamp(32px, 4.2vw, 54px)/1.08 var(--font-serif);
+  letter-spacing: -0.03em;
+}
+.incident #heading em { color: var(--brass-bright); }
+
+@media (max-width: 680px) {
+  .crt-room__screens, .crt-room__instruments { grid-template-columns: 1fr; gap: 8px; }
+  .crt-room__monitor { padding: 7px; }
+  .crt-room__glass { padding: 8px 11px; }
+  .crt-room__wave { height: 28px; }
+}

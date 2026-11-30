@@ -2,276 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101310">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title data-i18n="errorPageTitle">404 — SHUNYA / The Station That Never Existed</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/ticket.css">
-<link rel="stylesheet" href="/assets/recovery.css">
-<link rel="stylesheet" href="/assets/language.css">
-<script type="module" src="/assets/language.js"></script>
-<script type="module" src="/assets/ticket.js"></script>
-<script type="module" src="/assets/recovery.js"></script>
-<script type="module" src="/assets/receiver.js"></script>
-<script type="module" src="/assets/platform-zero.js"></script>
+<title>404 · SHUNYA | The Last Transmission</title>
+<link rel="icon" href="/assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/horror-404.css">
+<script type="module" src="/assets/horror-404.js"></script>
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skipToContent">Skip to content</a>
-
-<header class="masthead">
-  <div class="wrap masthead-inner masthead-inner--arrival">
-    <!-- Weathered Bilingual Railway Nameboard -->
-    <a class="station-nameboard" href="/" aria-label="SHUNYA Railway Station — Return to Main Station" data-i18n-aria-label="stationHomeLabel">
-      <span class="nameboard-bolt tl" aria-hidden="true"></span>
-      <span class="nameboard-bolt tr" aria-hidden="true"></span>
-      <span class="nameboard-bolt bl" aria-hidden="true"></span>
-      <span class="nameboard-bolt br" aria-hidden="true"></span>
-      <div class="nameboard-insignia" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="16" r="13" stroke="#a68b58" stroke-width="2"/>
-          <line x1="16" y1="3" x2="16" y2="29" stroke="#a68b58" stroke-width="1.5" stroke-dasharray="2 2"/>
-          <circle cx="16" cy="16" r="4" fill="#c34c43"/>
-        </svg>
-      </div>
-      <div class="nameboard-text">
-        <span class="nameboard-hindi" lang="hi">शून्य</span>
-        <span class="nameboard-english" lang="en">SHUNYA</span>
-        <span class="nameboard-code" data-i18n="stationCode">STATION CODE: SH-404</span>
-      </div>
-    </a>
-
-    <div class="status-cluster">
-      <div class="station-clock">
-        <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <polyline points="12 6 12 12 16 14"/>
-        </svg>
-        <span data-i18n="stoppedClock">04:04 AM · STOPPED</span>
-      </div>
-      <span class="status">
-        <span class="dot" aria-hidden="true"></span>
-        <span data-i18n="stationOffRecords">Station off the records</span>
-      </span>
-    </div>
-    <div data-shunya-language role="group" aria-label="Language" hidden>
-      <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-      <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिंदी</button>
-    </div>
-  </div>
-</header>
-
-<main id="main" class="wrap layout" data-shunya-page="not-found">
-  <!-- LEFT COLUMN: Incident Report & Lost Destination -->
-  <section class="incident" aria-labelledby="heading">
-    <div class="incident-badge">
-      <span class="eyebrow"><span class="red" aria-hidden="true">●</span> <span class="incident-name" data-i18n="incidentName">The Platform Zero Incident</span> <span id="incident-id">/ SH-404</span></span>
-    </div>
-
-    <div class="error-number" aria-hidden="true">
-      404<span>.</span>
-      <span class="error-sub" data-i18n="signalLost">Signal lost</span>
-    </div>
-
-    <h1 id="heading">
-      <span class="sr-only">404: </span><span data-i18n="destinationHeadingLead">Your destination</span><br>
-      <em data-i18n="destinationHeadingEnd">no longer exists.</em>
-    </h1>
-
-    <p class="intro" data-i18n="errorIntro">
-      SHUNYA vanished from the railway records at 04:04 AM. Its signal cabin is still receiving.
-    </p>
-
-    <div class="address">
-      <span class="eyebrow" data-i18n="requestedDestination">Requested destination</span>
-      <code id="lost-path" dir="ltr">Unknown address</code>
-    </div>
-
-    <a class="primary" href="/">
-      <span data-i18n="returnHome">Return to Main Station</span>
-      <span class="primary-arrow" aria-hidden="true">↗</span>
-    </a>
-
-    <div data-shunya-recovery></div>
-
-    <noscript>
-      <p class="note">The signal cabin instruments require JavaScript. The station recovery link above works without it.</p>
-    </noscript>
+<nav class="exit-bar" aria-label="Experience controls">
+  <a class="utility" href="/">Return home</a>
+  <button class="utility" id="sound" type="button" aria-pressed="false" hidden>Sound</button>
+</nav>
+<main id="main" data-shunya-page="not-found">
+  <section id="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title" class="visually-hidden">404 · Page not found</h1>
+    <video id="intro-video" muted loop playsinline preload="none" aria-hidden="true"
+      poster="/assets/horror-intro.webp" data-src="/assets/Video%20Project%20(1).mp4"></video>
+    <button type="button" class="pixel-btn" id="press-key-btn" aria-controls="room" hidden>PRESS ANY KEY</button>
+    <audio id="bg-audio" data-src="/assets/bg-sound.mp3" loop preload="none"></audio>
+    <noscript><p class="intro-note">Page not found. JavaScript is needed to enter the optional control room.</p></noscript>
   </section>
 
-  <!-- RIGHT COLUMN: Railway Signal Cabin Equipment -->
-  <section class="receiver" aria-labelledby="receiver-title">
-    <span class="cabin-rivet tl" aria-hidden="true"></span>
-    <span class="cabin-rivet tr" aria-hidden="true"></span>
-    <span class="cabin-rivet bl" aria-hidden="true"></span>
-    <span class="cabin-rivet br" aria-hidden="true"></span>
+  <section id="room" aria-labelledby="room-title" hidden>
+<div id="vig" aria-hidden="true"></div><div id="flick" aria-hidden="true"></div>
 
-    <div class="receiver-top">
-      <div>
-        <span class="cabin-tag" lang="en">CABIN HARDWARE / SH-404</span>
-        <h2 id="receiver-title" data-i18n="signalCabin">Signal cabin</h2>
-      </div>
-      <span class="serial" lang="en">RX–404 / CABIN 01<br>DEVENDRA RAO, S.M.</span>
-    </div>
+<div class="wrap">
+  <h1 id="room-title" tabindex="-1"><span class="rec" aria-hidden="true"></span>STATION 7 · ABANDONED · LIVE</h1>
+  <div class="row" id="tvs">
+    <section class="tv"><div class="scr">
+      <div class="big">404</div>
+      <div style="text-align:center;margin-bottom:8px">Page not found</div>
+      <div class="sm">REQ: <bdi id="url" dir="ltr" tabindex="0"></bdi></div>
+      <div class="sm" id="sys">SYS: NO CARRIER</div>
+    </div><div class="lbl">MONITOR 1 · SYSTEM</div></section>
 
-    <!-- Mechanical Signal Levers Display -->
-    <div class="signal-levers-frame" aria-hidden="true">
-      <div class="levers-header">
-        <span>SEMAPHORE INTERLOCKING</span>
-        <span>LINE 04 / REVERSER</span>
-      </div>
-      <div class="levers-visual">
-        <div class="lever-unit active">
-          <div class="lever-handle"></div>
-          <span class="lever-label">MAIN</span>
-        </div>
-        <div class="lever-unit">
-          <div class="lever-handle"></div>
-          <span class="lever-label">LOOP</span>
-        </div>
-        <div class="lever-unit clear">
-          <div class="lever-handle"></div>
-          <span class="lever-label">DIST</span>
-        </div>
-        <div class="lever-unit">
-          <div class="lever-handle"></div>
-          <span class="lever-label">GATE</span>
-        </div>
-      </div>
-    </div>
+    <section class="tv"><div class="scr">
+      <div id="tx">&gt; waiting for transmission…</div>
+      <canvas aria-hidden="true" id="wave" width="320" height="90"></canvas>
+    </div><div class="lbl">MONITOR 2 · SIGNAL</div></section>
 
-    <!-- Oscilloscope & Tuning Instruments -->
-    <div class="instrument">
-      <div class="screen">
-        <div class="screen-top">
-          <span lang="en">OSC / CABIN RELAY</span>
-          <span id="signal-state">Searching</span>
-        </div>
+    <section class="tv"><div class="scr">
+      <div style="font-size:10px;letter-spacing:.3em;margin-bottom:8px;color:#ff8a9d">OPERATOR LOG</div>
+      <div id="log"></div><div id="shadow"></div>
+    </div><div class="lbl">MONITOR 3 · ARCHIVE</div></section>
+  </div>
+  <div class="desk"></div>
+  <button class="mic" type="button" id="mic" aria-label="Activate simulated microphone" aria-controls="dial" aria-pressed="false">
+    <svg aria-hidden="true" viewBox="0 0 70 110" width="70"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#555"/><stop offset=".5" stop-color="#ddd"/><stop offset="1" stop-color="#444"/></linearGradient></defs>
+    <rect x="18" y="4" width="34" height="56" rx="17" fill="url(#g)"/><g stroke="#222" stroke-width="1.5"><path d="M18 20h34M18 30h34M18 40h34"/></g>
+    <rect x="31" y="60" width="8" height="34" fill="#888"/><ellipse cx="35" cy="102" rx="26" ry="6" fill="#444"/></svg>
+  </button>
+  <div id="step" role="status">Power is on. Something is listening. Click the microphone.</div>
 
-        <svg viewBox="0 0 360 100" preserveAspectRatio="none" class="wave" aria-hidden="true">
-          <defs>
-            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M20 0H0V20" fill="none" stroke="#1d2e22" stroke-width="0.8"/>
-            </pattern>
-          </defs>
-          <rect width="360" height="100" fill="url(#grid)"/>
-          <path d="M0 50H360" stroke="#334d3a" stroke-dasharray="3 5"/>
-          <polyline id="wave-line" points="0,50 360,50" fill="none" stroke="#d98776" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
-        </svg>
-
-        <div class="readout">
-          <output id="frequency" for="tuner" aria-live="off">30.0</output>
-          <span lang="en">MHz</span>
-        </div>
-
-        <div class="screen-bottom">
-          <span data-i18n="signalStrength">Signal strength</span>
-          <span id="strength-text">0%</span>
-        </div>
-
-        <div class="meter" aria-hidden="true">
-          <span id="meter-fill"></span>
-        </div>
-      </div>
-
-      <div id="controls" hidden>
-        <div class="dial-row">
-          <button id="minus" class="step" type="button" aria-label="Decrease frequency by 0.1 megahertz" data-i18n-aria-label="frequencyDecrease">−</button>
-
-          <div class="dial" aria-hidden="true">
-            <svg viewBox="0 0 180 180">
-              <circle cx="90" cy="90" r="79" fill="none" stroke="#465444" stroke-dasharray="1 7" stroke-width="9"/>
-              <path d="M90 7v12M173 90h-12M90 173v-12M7 90h12" stroke="#a68b58" stroke-width="2"/>
-              <circle cx="90" cy="90" r="59" fill="#182218" stroke="#5d6f5c" stroke-width="2"/>
-              <circle cx="90" cy="90" r="50" fill="#243024" stroke="#121812" stroke-width="3"/>
-              <g id="needle" transform="rotate(-130 90 90)">
-                <path d="M90 43V64" stroke="#e8dfc8" stroke-width="4" stroke-linecap="round"/>
-              </g>
-              <circle cx="90" cy="90" r="7" fill="#a68b58"/>
-            </svg>
-          </div>
-
-          <button id="plus" class="step" type="button" aria-label="Increase frequency by 0.1 megahertz" data-i18n-aria-label="frequencyIncrease">+</button>
-        </div>
-
-        <label class="tune-label" for="tuner">
-          <span data-i18n="tunerDial">Cabin tuner dial</span> <span lang="en">30–50 MHz</span>
-        </label>
-        <input type="range" id="tuner" min="300" max="500" step="1" value="300" aria-valuetext="30.0 megahertz">
-
-        <div class="scale" aria-hidden="true">
-          <span>30</span>
-          <span>35</span>
-          <span>40</span>
-          <span>45</span>
-          <span>50</span>
-        </div>
-
-        <div class="tools">
-          <button type="button" id="hint" aria-expanded="false" aria-controls="clue">
-            <span data-i18n="inspectRegister">Inspect telegraph register</span> <span aria-hidden="true">↘</span>
-          </button>
-          <button type="button" id="reset" data-i18n="reset">Reset</button>
-        </div>
-
-        <p id="clue" class="clue" hidden></p>
-        <p id="feedback" class="feedback">Rotate the brass tuner to intercept the lost transmission.</p>
-      </div>
-    </div>
-
-    <!-- Aged Station Master's Telegram -->
-    <div id="fragment" class="fragment" hidden>
-      <div class="eyebrow red"><span aria-hidden="true">●</span> <span data-i18n="transmissionRecovered">Transmission recovered</span></div>
-      <h3 id="fragment-title" lang="en"></h3>
-      <p id="fragment-text" lang="en"></p>
-      <div class="fragment-end" lang="en">
-        <span>TRANSMITTED VIA SHUNYA SIGNAL CABIN</span>
-        <span>ARCHIVED ✓</span>
-      </div>
-    </div>
-
-    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
-
-    <div class="receiver-bottom" lang="en">
-      <span>TELEGRAPH LINE 04 / PASSENGER FREQUENCY</span>
-      <span>CABIN SH-404</span>
-    </div>
+  <div class="panel">
+    <h2><label for="dial">RADIO TUNER</label></h2>
+    <div class="tune"><div id="freq">88.0</div><input type="range" id="dial" min="87.5" max="108" step="0.1" value="88" aria-describedby="th" disabled></div>
+    <p class="hint" id="th">Dial locked. The microphone must wake first.</p>
+  </div>
+  <form class="panel" id="decoder" aria-labelledby="decoder-title">
+    <h2 id="decoder-title">SECRET SIGNAL DECODER</h2>
+    <div class="dec"><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 1" id="d0" disabled><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 2" id="d1" disabled><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 3" id="d2" disabled>
+    <button type="submit" class="act" id="go" disabled>DECODE</button></div>
+    <p class="hint" id="dh" role="status">Three clues required. 0 / 3 recovered.</p>
+    <button class="utility" id="reset-puzzle" type="button">Reset puzzle</button>
+  </form>
+</div>
   </section>
 
-  <div class="station-register">
-    <div data-shunya-ticket></div>
-
-    <details class="platform-zero" id="platform-zero" hidden>
-      <summary aria-controls="platform-zero-entry">
-        <span class="platform-zero__number">0</span>
-        <span>
-          <span class="eyebrow platform-zero__label" data-i18n="registerCarbonCopy">Station register / carbon copy</span>
-          <span data-i18n="unlistedFolio">Unlisted folio</span>
-        </span>
-      </summary>
-      <section class="fragment platform-zero__entry" id="platform-zero-entry" aria-labelledby="platform-zero-title">
-        <div class="platform-zero__meta">
-          <span class="eyebrow red platform-zero__stamp" data-i18n="omittedFromTimetable">Omitted from timetable</span>
-          <span class="platform-zero__reference" id="platform-zero-reference" lang="en"></span>
-        </div>
-        <h2 id="platform-zero-title"></h2>
-        <p id="platform-zero-message"></p>
-        <p class="platform-zero__note" id="platform-zero-clue"></p>
-      </section>
-    </details>
-  </div>
+  <section id="fin" aria-labelledby="fin-title" hidden>
+    <div id="fin-content">
+      <h2 id="fin-title" class="visually-hidden" tabindex="-1">Transmission restored</h2>
+      <p id="ft" aria-hidden="true"></p>
+      <p id="ft-accessible" class="visually-hidden"></p>
+      <a href="/" id="home" hidden>RETURN TO THE LIVING WORLD</a>
+      <button class="utility" id="replay" type="button" hidden>Replay puzzle</button>
+    </div>
+  </section>
 </main>
-
-<footer class="wrap footer">
-  <div class="footer-disclaimer" lang="en">
-    <span>SHUNYA — SH-404 <span class="red">//</span> A fictional railway station that never existed. Your destination is lost. Your way home isn't.</span>
-  </div>
-  <nav aria-label="Station Directory" data-i18n-aria-label="stationDirectory">
-    <a href="/" data-i18n="mainStation">Main Station</a>
-    <a href="/archive" data-i18n="stationArchive">Station Archive</a>
-    <a href="/about" data-i18n="stationMaster">Station Master</a>
-  </nav>
-</footer>
 </body>
 </html>

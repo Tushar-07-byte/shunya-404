@@ -15,7 +15,7 @@ Place the switch in the page header or another visible location before the puzzl
 
 ```html
 <div data-shunya-language role="group" aria-label="Language" hidden>
-  <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+  <button type="button" data-language="en" lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
   <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिंदी</button>
 </div>
 ```

@@ -23,7 +23,6 @@ const messages = {
   languageSelector: { en: 'Language', hi: 'भाषा' },
   errorPageTitle: { en: '404 — SHUNYA / The Station That Never Existed', hi: '404 — शून्य / पेज नहीं मिला' },
   skipToContent: { en: 'Skip to content', hi: 'मुख्य सामग्री पर जाएँ' },
-  stationHomeLabel: { en: 'SHUNYA Railway Station — Return to Main Station', hi: 'शून्य रेलवे स्टेशन — मुख्य स्टेशन लौटें' },
   stationCode: { en: 'Station code: SH-404', hi: 'स्टेशन कोड: SH-404' },
   stoppedClock: { en: '04:04 AM · stopped', hi: 'सुबह 04:04 · घड़ी रुकी है' },
   incidentName: { en: 'The Platform Zero Incident', hi: 'प्लेटफ़ॉर्म शून्य की घटना' },

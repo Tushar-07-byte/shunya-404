@@ -5,32 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101310">
 <title>SHUNYA — शून्य | The Station That Never Existed</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A fictional Indian railway station erased from the records. Follow a missing route, tune the receiver, and recover the station master?s last transmission.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SHUNYA — शून्य | The Station That Never Existed">
+<meta property="og:description" content="A fictional Indian railway station erased from the records. Follow a missing route, tune the receiver, and recover the station master?s last transmission.">
+<meta property="og:url" content="https://shunya-404.vercel.app/">
+<meta property="og:image" content="https://shunya-404.vercel.app/assets/shunya-social.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The SHUNYA railway crest above an abandoned platform with a red signal and the tagline The Station That Never Existed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SHUNYA — शून्य | The Station That Never Existed">
+<meta name="twitter:description" content="A fictional Indian railway station erased from the records. Follow a missing route, tune the receiver, and recover the station master?s last transmission.">
+<meta name="twitter:image" content="https://shunya-404.vercel.app/assets/shunya-social.jpg">
+<meta name="twitter:image:alt" content="The SHUNYA railway crest above an abandoned platform with a red signal and the tagline The Station That Never Existed.">
+<link rel="icon" href="/assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/cinematic-home.css">
+<script type="module" src="/assets/cinematic-home.js"></script>
 </head>
-<body>
+<body class="cinematic-home">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="masthead">
+<header class="masthead cinematic-header">
   <div class="wrap masthead-inner">
-    <a class="station-nameboard" href="/" aria-label="SHUNYA Railway Station">
-      <span class="nameboard-bolt tl" aria-hidden="true"></span>
-      <span class="nameboard-bolt tr" aria-hidden="true"></span>
-      <span class="nameboard-bolt bl" aria-hidden="true"></span>
-      <span class="nameboard-bolt br" aria-hidden="true"></span>
-      <div class="nameboard-insignia" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="16" r="13" stroke="#a68b58" stroke-width="2"/>
-          <line x1="16" y1="3" x2="16" y2="29" stroke="#a68b58" stroke-width="1.5" stroke-dasharray="2 2"/>
-          <circle cx="16" cy="16" r="4" fill="#c34c43"/>
-        </svg>
-      </div>
-      <div class="nameboard-text">
-        <span class="nameboard-hindi" lang="hi">शून्य</span>
-        <span class="nameboard-english">SHUNYA</span>
-        <span class="nameboard-code">STATION CODE: SH-404</span>
-      </div>
+    <a class="cinematic-brand" href="/" aria-label="SHUNYA home">
+      <img src="/assets/shunya-logo.webp" width="255" height="250" alt="">
     </a>
+
+    <nav class="cinematic-nav" aria-label="Station directory">
+      <a href="/archive">Archive</a>
+      <a href="/about">Station Master</a>
+    </nav>
 
     <div class="status-cluster">
       <div class="station-clock" title="Platform Zero Incident">
@@ -48,12 +59,37 @@
   </div>
 </header>
 
-<main id="main" class="wrap home" data-shunya-page="home">
+<main id="main" data-shunya-page="home">
+  <section class="cinematic-hero" aria-labelledby="hero-title">
+    <div class="cinematic-hero__media" aria-hidden="true">
+      <img src="/assets/shunya-hero.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <video data-hero-video data-src="/assets/shunya-hero.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+    </div>
+
+    <div class="wrap cinematic-hero__stage">
+      <div class="cinematic-hero__copy">
+        <h1 id="hero-title"><span lang="hi">शून्य</span> SHUNYA</h1>
+        <p class="cinematic-hero__tagline">The Station That Never Existed</p>
+        <a class="primary" href="/railway/platform/13">
+          <span>Inspect missing line 13</span>
+          <span class="primary-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="cinematic-hero__controls" role="group" aria-label="Background video controls" data-video-controls hidden>
+        <button type="button" data-video-play aria-label="Play background video">Play</button>
+        <button type="button" data-video-sound aria-label="Sound off — turn background sound on" disabled>Sound off</button>
+        <span class="sr-only" role="status" data-video-status></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap home cinematic-register" aria-labelledby="register-title">
   <div class="incident-badge">
     <span class="eyebrow"><span class="red">●</span> THE PLATFORM ZERO INCIDENT // 04:04 AM</span>
   </div>
 
-  <h1>Every lost page<br>arrives at <em>Platform Zero.</em></h1>
+  <h2 id="register-title">Every lost page arrives at <em>Platform Zero.</em></h2>
 
   <p>
     Welcome to <strong>SHUNYA (शून्य)</strong> — an Indian railway station that was erased from official timetables after receiving an impossible transmission. Every broken web address that wanders off the map ends up here, logged in Station Master Devendra Rao’s lost passenger register.
@@ -62,11 +98,6 @@
   <p>
     Your destination is lost. Your way home isn't.
   </p>
-
-  <a class="primary" href="/railway/platform/13">
-    <span>INSPECT MISSING LINE 13</span>
-    <span class="primary-arrow" aria-hidden="true">↗</span>
-  </a>
 
   <div class="home-grid">
     <a href="/archive">
@@ -80,6 +111,7 @@
       <p>Read the official and unofficial account of the night SHUNYA stopped existing.</p>
     </a>
   </div>
+  </section>
 </main>
 
 <footer class="wrap footer">

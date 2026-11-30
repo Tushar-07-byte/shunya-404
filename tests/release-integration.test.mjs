@@ -5,7 +5,8 @@ import { language } from '../public/assets/language.js';
 import { PLATFORM_ZERO, selectTransmission } from '../public/assets/lore.js';
 import { makeSignal } from '../public/assets/signals.js';
 
-const html = await readFile(new URL('../public/404.html', import.meta.url), 'utf8');
+// Preserve the railway receiver integration contract independently of the live CRT 404.
+const html = await readFile(new URL('./fixtures/railway-404.html', import.meta.url), 'utf8');
 
 // Exercise the actual browser entry modules against the page's declared IDs.
 // This lightweight fixture checks wiring and state without making browser claims.
@@ -75,7 +76,7 @@ function linkTargets(root) {
   return root.tag === 'a' ? [root.href] : (root.children ?? []).flatMap(linkTargets);
 }
 
-test('the 404 initializes the receiver and shows one allowlisted recovery interface', async (t) => {
+test('the railway receiver fixture initializes one allowlisted recovery interface', async (t) => {
   assert.equal(html.match(/\bdata-shunya-ticket\b/g)?.length, 1);
   assert.equal(html.match(/\bdata-shunya-recovery\b/g)?.length, 1);
   const { get, recovery } = await initialize(t, '/abotu');
@@ -100,14 +101,14 @@ test('switching language preserves tuning, hint state, the selected lore, and th
 
   try {
     language.setLanguage('hi');
-    assert.equal(tuner.value, String(signal.initial));
+    assert.equal(tuner.value, (signal.initial / 10).toFixed(1));
     assert.equal(get('wave-line').attributes.get('points'), waveform);
     assert.equal(get('clue').hidden, false);
     assert.match(get('clue').textContent, /मेगाहर्ट्ज़/);
     assert.equal(get('signal-state').textContent, 'सिग्नल की तलाश');
     assert.equal(get('fragment').hidden, true);
 
-    tuner.value = String(signal.target);
+    tuner.value = String(signal.target / 10);
     tuner.dispatch('input');
     assert.equal(get('fragment').attributes.get('data-transmission-id'), entry.id);
     assert.equal(message.textContent, entry.messageHi);
@@ -118,7 +119,7 @@ test('switching language preserves tuning, hint state, the selected lore, and th
     const lockedWaveform = get('wave-line').attributes.get('points');
 
     language.setLanguage('en');
-    assert.equal(tuner.value, String(signal.target));
+    assert.equal(tuner.value, (signal.target / 10).toFixed(1));
     assert.equal(get('wave-line').attributes.get('points'), lockedWaveform);
     assert.equal(get('fragment').attributes.get('data-transmission-id'), entry.id);
     assert.equal(get('fragment').hidden, false);
@@ -138,12 +139,16 @@ test('locking and relocking reveal the same lore and announce once per recovery'
   const { get } = await initialize(t, path);
   const signal = makeSignal(path);
   const expected = selectTransmission(path);
-  assert.equal(get('tuner').value, String(signal.initial));
+  assert.equal(get('tuner').value, (signal.initial / 10).toFixed(1));
+  get('plus').dispatch('click');
+  assert.equal(get('tuner').value, ((signal.initial + 1) / 10).toFixed(1));
+  get('minus').dispatch('click');
+  assert.equal(get('tuner').value, (signal.initial / 10).toFixed(1));
   get('hint').dispatch('click');
   assert.equal(get('clue').hidden, false);
   assert.ok(get('clue').textContent.includes((signal.target / 10).toFixed(1)));
   const lock = () => {
-    get('tuner').value = String(signal.target);
+    get('tuner').value = String(signal.target / 10);
     get('tuner').dispatch('input');
   };
 
@@ -158,7 +163,7 @@ test('locking and relocking reveal the same lore and announce once per recovery'
   get('reset').dispatch('click');
   assert.equal(get('fragment').hidden, true);
   assert.equal(get('clue').hidden, true);
-  assert.equal(get('tuner').value, String(signal.initial));
+  assert.equal(get('tuner').value, (signal.initial / 10).toFixed(1));
   lock();
   assert.equal(get('fragment').hidden, false);
   assert.deepEqual(get('fragment-title').textWrites, [expected.title, expected.title]);
@@ -178,7 +183,7 @@ test('Platform Zero uses the authored record and changes language without moving
   assert.equal(get('platform-zero-message').textContent, PLATFORM_ZERO.message);
   assert.equal(get('platform-zero-clue').textContent, PLATFORM_ZERO.clue);
 
-  const frequency = String(makeSignal(path).target);
+  const frequency = (makeSignal(path).target / 10).toFixed(1);
   get('tuner').value = frequency;
   get('tuner').dispatch('input');
   const selected = receiverFragment.attributes.get('data-transmission-id');
@@ -211,7 +216,7 @@ for (const pathname of ['/about/%ZZ', '/about/<img src=x>', '/about/%3Cimg%3E'])
     assert.equal(get('lost-path').textContent, pathname);
     assert.equal(get('controls').hidden, false);
     assert.deepEqual(linkTargets(recovery), ['/']);
-    get('tuner').value = String(makeSignal(pathname).target);
+    get('tuner').value = String(makeSignal(pathname).target / 10);
     get('tuner').dispatch('input');
     assert.equal(get('fragment-text').textContent, selectTransmission(pathname).message);
   });

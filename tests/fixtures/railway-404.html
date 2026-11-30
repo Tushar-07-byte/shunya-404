@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101310">
+<meta name="robots" content="noindex">
+<title data-i18n="errorPageTitle">404 — SHUNYA / The Station That Never Existed</title>
+<link rel="icon" href="/assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/ticket.css">
+<link rel="stylesheet" href="/assets/recovery.css">
+<link rel="stylesheet" href="/assets/language.css">
+<link rel="stylesheet" href="/assets/crt-room.css">
+<script type="module" src="/assets/language.js"></script>
+<script type="module" src="/assets/ticket.js"></script>
+<script type="module" src="/assets/recovery.js"></script>
+<script type="module" src="/assets/receiver.js"></script>
+<script type="module" src="/assets/platform-zero.js"></script>
+<script type="module" src="/assets/crt-room.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skipToContent">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-inner masthead-inner--arrival">
+    <!-- Weathered Bilingual Railway Nameboard -->
+    <a class="station-nameboard" href="/">
+      <span class="nameboard-bolt tl" aria-hidden="true"></span>
+      <span class="nameboard-bolt tr" aria-hidden="true"></span>
+      <span class="nameboard-bolt bl" aria-hidden="true"></span>
+      <span class="nameboard-bolt br" aria-hidden="true"></span>
+      <div class="nameboard-insignia" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="13" stroke="#a68b58" stroke-width="2"/>
+          <line x1="16" y1="3" x2="16" y2="29" stroke="#a68b58" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <circle cx="16" cy="16" r="4" fill="#c34c43"/>
+        </svg>
+      </div>
+      <div class="nameboard-text">
+        <span class="nameboard-hindi" lang="hi">शून्य</span>
+        <span class="nameboard-english" lang="en">SHUNYA</span>
+        <span class="nameboard-code" data-i18n="stationCode">STATION CODE: SH-404</span>
+        <span class="sr-only" data-i18n="returnHome">Return to Main Station</span>
+      </div>
+    </a>
+
+    <div class="status-cluster">
+      <div class="station-clock">
+        <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span data-i18n="stoppedClock">04:04 AM · STOPPED</span>
+      </div>
+      <span class="status">
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="stationOffRecords">Station off the records</span>
+      </span>
+    </div>
+    <div data-shunya-language role="group" aria-label="Language" hidden>
+      <button type="button" data-language="en" lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
+      <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap" data-shunya-page="not-found">
+  <section class="crt-room" aria-labelledby="crt-title">
+    <header class="crt-room__header">
+      <div lang="en">
+        <p class="crt-room__label">SH-404 / CONTROL ROOM / 04:04</p>
+        <h1 id="crt-title">The Last Transmission</h1>
+      </div>
+      <a class="primary" id="crt-home" href="/"><span data-i18n="returnHome">Return to Main Station</span></a>
+    </header>
+    <div lang="en">
+      <div class="crt-room__screens">
+        <section class="crt-room__monitor" aria-labelledby="crt-system">
+          <h2 id="crt-system">01 / System</h2>
+          <div class="crt-room__glass">
+            <p class="crt-room__error">404</p>
+            <p>Destination not found</p>
+            <code id="crt-path" dir="ltr">Missing address</code>
+          </div>
+        </section>
+        <section class="crt-room__monitor" aria-labelledby="crt-signal">
+          <h2 id="crt-signal">02 / Signal</h2>
+          <div class="crt-room__glass">
+            <p id="crt-message">Receiver on standby.</p>
+            <svg class="crt-room__wave" viewBox="0 0 240 48" aria-hidden="true">
+              <polyline id="crt-wave-line" points="0,24 240,24" fill="none" stroke="currentColor" stroke-width="1.5"></polyline>
+            </svg>
+          </div>
+        </section>
+        <section class="crt-room__monitor" aria-labelledby="crt-archive">
+          <h2 id="crt-archive">03 / Operator log</h2>
+          <div class="crt-room__glass">
+            <ol class="crt-room__log">
+              <li>Awaiting signal</li><li>Awaiting signal</li><li>Awaiting signal</li>
+            </ol>
+            <p id="crt-order" hidden>Read the digits from lowest to highest frequency.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="crt-room__controls" id="crt-controls" hidden>
+        <div class="crt-room__desk">
+          <button type="button" id="crt-mic">
+            <svg viewBox="0 0 70 110" width="24" height="38" aria-hidden="true">
+              <rect x="18" y="4" width="34" height="56" rx="17" fill="currentColor"/>
+              <path d="M18 20h34M18 30h34M18 40h34" stroke="#080908" stroke-width="3"/>
+              <path d="M35 60v34M14 102h42" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <span id="crt-mic-label">Activate microphone</span>
+          </button>
+          <div class="crt-room__actions">
+            <button type="button" id="crt-sound" aria-pressed="false">Sound</button>
+            <button type="button" id="crt-reset">Reset CRT room</button>
+          </div>
+          <p id="crt-status" role="status">Activate the simulated microphone to open the receiver.</p>
+        </div>
+
+        <div class="crt-room__instruments">
+          <div class="crt-room__panel">
+            <label for="crt-dial">Radio tuner (MHz)</label>
+            <output id="crt-frequency" for="crt-dial">87.5</output>
+            <input id="crt-dial" type="range" min="87.5" max="108" step="0.1" value="87.5" disabled>
+            <label for="crt-strength">Signal strength</label>
+            <meter id="crt-strength" min="0" max="100" value="0"></meter>
+            <details id="crt-hint" hidden>
+              <summary>Frequency hint</summary>
+              <p id="crt-hint-text"></p>
+            </details>
+          </div>
+          <form class="crt-room__panel" id="crt-decoder">
+            <label for="crt-code">Secret signal decoder</label>
+            <div class="crt-room__code">
+              <input id="crt-code" type="text" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" size="5" required disabled aria-describedby="crt-decoder-help">
+              <button type="submit" id="crt-decode" disabled>Decode</button>
+            </div>
+            <p id="crt-decoder-help">Recover three signals to unlock the decoder.</p>
+          </form>
+        </div>
+        <section class="crt-room__result" id="crt-result" aria-labelledby="crt-final-title" hidden>
+          <p class="crt-room__label">Final transmission / Restored</p>
+          <h2 id="crt-final-title" tabindex="-1"></h2>
+          <p id="crt-final-message"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+  <!-- LEFT COLUMN: Incident Report & Lost Destination -->
+  <section class="incident" aria-labelledby="heading">
+    <div class="incident-badge">
+      <span class="eyebrow"><span class="red" aria-hidden="true">●</span> <span class="incident-name" data-i18n="incidentName">The Platform Zero Incident</span> <span id="incident-id">/ SH-404</span></span>
+    </div>
+
+    <div class="error-number" aria-hidden="true">
+      404<span>.</span>
+      <span class="error-sub" data-i18n="signalLost">Signal lost</span>
+    </div>
+
+    <h2 id="heading">
+      <span class="sr-only">404: </span><span data-i18n="destinationHeadingLead">Your destination</span><br>
+      <em data-i18n="destinationHeadingEnd">no longer exists.</em>
+    </h2>
+
+    <p class="intro" data-i18n="errorIntro">
+      SHUNYA vanished from the railway records at 04:04 AM. Its signal cabin is still receiving.
+    </p>
+
+    <div class="address">
+      <span class="eyebrow" data-i18n="requestedDestination">Requested destination</span>
+      <code id="lost-path" dir="ltr">Unknown address</code>
+    </div>
+
+    <a class="primary" href="/">
+      <span data-i18n="returnHome">Return to Main Station</span>
+      <span class="primary-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <div data-shunya-recovery></div>
+
+    <noscript>
+      <p class="note">The signal cabin instruments require JavaScript. The station recovery link above works without it.</p>
+    </noscript>
+  </section>
+
+  <!-- RIGHT COLUMN: Railway Signal Cabin Equipment -->
+  <section class="receiver" aria-labelledby="receiver-title">
+    <span class="cabin-rivet tl" aria-hidden="true"></span>
+    <span class="cabin-rivet tr" aria-hidden="true"></span>
+    <span class="cabin-rivet bl" aria-hidden="true"></span>
+    <span class="cabin-rivet br" aria-hidden="true"></span>
+
+    <div class="receiver-top">
+      <div>
+        <span class="cabin-tag" lang="en">CABIN HARDWARE / SH-404</span>
+        <h2 id="receiver-title" data-i18n="signalCabin">Signal cabin</h2>
+      </div>
+      <span class="serial" lang="en">RX–404 / CABIN 01<br>DEVENDRA RAO, S.M.</span>
+    </div>
+
+    <!-- Mechanical Signal Levers Display -->
+    <div class="signal-levers-frame" aria-hidden="true">
+      <div class="levers-header">
+        <span>SEMAPHORE INTERLOCKING</span>
+        <span>LINE 04 / REVERSER</span>
+      </div>
+      <div class="levers-visual">
+        <div class="lever-unit active">
+          <div class="lever-handle"></div>
+          <span class="lever-label">MAIN</span>
+        </div>
+        <div class="lever-unit">
+          <div class="lever-handle"></div>
+          <span class="lever-label">LOOP</span>
+        </div>
+        <div class="lever-unit clear">
+          <div class="lever-handle"></div>
+          <span class="lever-label">DIST</span>
+        </div>
+        <div class="lever-unit">
+          <div class="lever-handle"></div>
+          <span class="lever-label">GATE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oscilloscope & Tuning Instruments -->
+    <div class="instrument">
+      <div class="screen">
+        <div class="screen-top">
+          <span lang="en">OSC / CABIN RELAY</span>
+          <span id="signal-state">Searching</span>
+        </div>
+
+        <svg viewBox="0 0 360 100" preserveAspectRatio="none" class="wave" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#1d2e22" stroke-width="0.8"/>
+            </pattern>
+          </defs>
+          <rect width="360" height="100" fill="url(#grid)"/>
+          <path d="M0 50H360" stroke="#334d3a" stroke-dasharray="3 5"/>
+          <polyline id="wave-line" points="0,50 360,50" fill="none" stroke="#d98776" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+        </svg>
+
+        <div class="readout">
+          <output id="frequency" for="tuner" aria-live="off">30.0</output>
+          <span lang="en">MHz</span>
+        </div>
+
+        <div class="screen-bottom">
+          <span data-i18n="signalStrength">Signal strength</span>
+          <span id="strength-text">0%</span>
+        </div>
+
+        <div class="meter" aria-hidden="true">
+          <span id="meter-fill"></span>
+        </div>
+      </div>
+
+      <div id="controls" hidden>
+        <div class="dial-row">
+          <button id="minus" class="step" type="button" aria-label="Decrease frequency by 0.1 megahertz" data-i18n-aria-label="frequencyDecrease">−</button>
+
+          <div class="dial" aria-hidden="true">
+            <svg viewBox="0 0 180 180">
+              <circle cx="90" cy="90" r="79" fill="none" stroke="#465444" stroke-dasharray="1 7" stroke-width="9"/>
+              <path d="M90 7v12M173 90h-12M90 173v-12M7 90h12" stroke="#a68b58" stroke-width="2"/>
+              <circle cx="90" cy="90" r="59" fill="#182218" stroke="#5d6f5c" stroke-width="2"/>
+              <circle cx="90" cy="90" r="50" fill="#243024" stroke="#121812" stroke-width="3"/>
+              <g id="needle" transform="rotate(-130 90 90)">
+                <path d="M90 43V64" stroke="#e8dfc8" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <circle cx="90" cy="90" r="7" fill="#a68b58"/>
+            </svg>
+          </div>
+
+          <button id="plus" class="step" type="button" aria-label="Increase frequency by 0.1 megahertz" data-i18n-aria-label="frequencyIncrease">+</button>
+        </div>
+
+        <label class="tune-label" for="tuner">
+          <span data-i18n="tunerDial">Cabin tuner dial</span> <span lang="en">30–50 MHz</span>
+        </label>
+        <input type="range" id="tuner" min="30" max="50" step="0.1" value="30" aria-valuetext="30.0 megahertz">
+
+        <div class="scale" aria-hidden="true">
+          <span>30</span>
+          <span>35</span>
+          <span>40</span>
+          <span>45</span>
+          <span>50</span>
+        </div>
+
+        <div class="tools">
+          <button type="button" id="hint" aria-expanded="false" aria-controls="clue">
+            <span data-i18n="inspectRegister">Inspect telegraph register</span> <span aria-hidden="true">↘</span>
+          </button>
+          <button type="button" id="reset" data-i18n="reset">Reset</button>
+        </div>
+
+        <p id="clue" class="clue" hidden></p>
+        <p id="feedback" class="feedback">Rotate the brass tuner to intercept the lost transmission.</p>
+      </div>
+    </div>
+
+    <!-- Aged Station Master's Telegram -->
+    <div id="fragment" class="fragment" hidden>
+      <div class="eyebrow red"><span aria-hidden="true">●</span> <span data-i18n="transmissionRecovered">Transmission recovered</span></div>
+      <h3 id="fragment-title" lang="en"></h3>
+      <p id="fragment-text" lang="en"></p>
+      <div class="fragment-end" lang="en">
+        <span>TRANSMITTED VIA SHUNYA SIGNAL CABIN</span>
+        <span>ARCHIVED ✓</span>
+      </div>
+    </div>
+
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+
+    <div class="receiver-bottom" lang="en">
+      <span>TELEGRAPH LINE 04 / PASSENGER FREQUENCY</span>
+      <span>CABIN SH-404</span>
+    </div>
+  </section>
+
+  <div class="station-register">
+    <div data-shunya-ticket></div>
+
+    <details class="platform-zero" id="platform-zero" hidden>
+      <summary aria-controls="platform-zero-entry">
+        <span class="platform-zero__number">0</span>
+        <span>
+          <span class="eyebrow platform-zero__label" data-i18n="registerCarbonCopy">Station register / carbon copy</span>
+          <span data-i18n="unlistedFolio">Unlisted folio</span>
+        </span>
+      </summary>
+      <section class="fragment platform-zero__entry" id="platform-zero-entry" aria-labelledby="platform-zero-title">
+        <div class="platform-zero__meta">
+          <span class="eyebrow red platform-zero__stamp" data-i18n="omittedFromTimetable">Omitted from timetable</span>
+          <span class="platform-zero__reference" id="platform-zero-reference" lang="en"></span>
+        </div>
+        <h2 id="platform-zero-title"></h2>
+        <p id="platform-zero-message"></p>
+        <p class="platform-zero__note" id="platform-zero-clue"></p>
+      </section>
+    </details>
+  </div>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <div class="footer-disclaimer" lang="en">
+    <span>SHUNYA — SH-404 <span class="red">//</span> A fictional railway station that never existed. Your destination is lost. Your way home isn't.</span>
+  </div>
+  <nav aria-label="Station Directory" data-i18n-aria-label="stationDirectory">
+    <a href="/" data-i18n="mainStation">Main Station</a>
+    <a href="/archive" data-i18n="stationArchive">Station Archive</a>
+    <a href="/about" data-i18n="stationMaster">Station Master</a>
+  </nav>
+</footer>
+</body>
+</html>
